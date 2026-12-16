@@ -36,7 +36,7 @@
   var PAL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.6-2-.5-1.2.2-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>';
 
   function montar() {
-    var r1 = document.querySelector('.top-r1'); if (!r1 || document.getElementById('top-ctl')) return;
+    var r1 = document.querySelector('.top-util'); if (!r1 || document.getElementById('top-ctl')) return;
     var w = document.createElement('div'); w.className = 'top-ctl'; w.id = 'top-ctl';
     w.innerHTML =
       '<button type="button" class="ctl modesw" id="modesw" role="switch" aria-checked="false" aria-label="Modo oscuro">' + SUN.replace('class="i"', 'class="i sun"') + MOON.replace('class="i"', 'class="i moon"') +
@@ -47,7 +47,7 @@
       [['legible','Legible'],['clasica','Clásica'],['taller','Taller']].map(function (o) { return '<button type="button" class="o-' + o[0] + '" data-k="texto" data-v="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>'; }).join('') + '</div>' +
       '<p class="stygrp">Botones</p><div class="opt">' +
       [['recto','Rectos'],['costura','Con costura'],['suave','Suaves']].map(function (o) { return '<button type="button" data-k="btn" data-v="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>'; }).join('') + '</div></div>';
-    var cart = document.getElementById('top-cart'); r1.insertBefore(w, cart || null);
+    var cart = document.getElementById('top-cart'); r1.appendChild(w);
     var pop = document.getElementById('stylepop'), btn = document.getElementById('stybtn');
     function abrir(v) { pop.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v) { var on = pop.querySelector('[aria-pressed="true"]'); if (on) on.focus(); } }
     document.getElementById('modesw').addEventListener('click', function () { L.modo = oscuro() ? 'claro' : 'oscuro'; guardar(L); aplicar(true); });
