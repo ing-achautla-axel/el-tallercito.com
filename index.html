@@ -35,6 +35,10 @@
   </div>
 </header>
 
+<div class="desfile" id="desfile" aria-label="Marcas con las que trabajamos: REACH, Dinnek, Brother, Singer, Janome, Juki, Pfaff, Bernina, Zoje, Yamata, Liberty, Hoseky, Toyama, Tokina y Yamato">
+  <div class="desfile-pista" id="desfile-pista" aria-hidden="true"></div>
+</div>
+
 <main id="inicio">
 
 <section class="portada">
@@ -66,7 +70,7 @@
     <div class="condiciones">
       <h3>Condiciones del servicio</h3>
       <ul>
-        <li>Los servicios tienen garantía por escrito: 40 días en reparación y ajuste, 2 meses en mantenimiento.</li>
+        <li class="clave">Los servicios tienen garantía por escrito: 40 días en reparación y ajuste, 2 meses en mantenimiento.</li>
         <li>Te explicamos el diagnóstico y el costo antes de proceder.</li>
         <li>Te damos el tiempo estimado de entrega y te avisamos si hay demora.</li>
         <li>En todo trabajo se requiere 50% de anticipo en mano de obra.</li>
@@ -86,9 +90,9 @@
       <p>Detrás de cada máquina hay trabajo, proyectos, prendas y, muchas veces, el sustento de una familia. Por eso asumimos cada reparación con la seriedad y el cuidado que merece.</p>
       <p class="firma">El Tallercito. Tradición, experiencia y confianza.</p>
     </div>
-    <figure class="hist-f1"><img src="img/banco.webp" alt="Banco de trabajo con herramientas" loading="lazy" width="640" height="479"><figcaption>Banco de trabajo.</figcaption></figure>
-    <figure class="hist-f2"><img src="img/hilos.webp" alt="Conos de hilo de colores en la pared del local" loading="lazy" width="640" height="480"><figcaption>Hilos y accesorios a la vista.</figcaption></figure>
-    <figure class="hist-f3"><img src="img/cajoneras.webp" alt="Cajoneras con refacciones" loading="lazy" width="640" height="479"><figcaption>Refacciones, cajón por cajón.</figcaption></figure>
+    <figure class="hist-f1"><button class="ampliar" type="button" aria-label="Ampliar foto"><img src="img/banco.webp" alt="Banco de trabajo con herramientas" loading="lazy" width="640" height="479"></button><figcaption>Banco de trabajo.</figcaption></figure>
+    <figure class="hist-f2"><button class="ampliar" type="button" aria-label="Ampliar foto"><img src="img/hilos.webp" alt="Conos de hilo de colores en la pared del local" loading="lazy" width="640" height="480"></button><figcaption>Hilos y accesorios a la vista.</figcaption></figure>
+    <figure class="hist-f3"><button class="ampliar" type="button" aria-label="Ampliar foto"><img src="img/cajoneras.webp" alt="Cajoneras con refacciones" loading="lazy" width="640" height="479"></button><figcaption>Refacciones, cajón por cajón.</figcaption></figure>
   </div>
 </section>
 
@@ -171,7 +175,18 @@
 
 <button class="barra" id="barra" type="button" hidden>Ver nota de cotización <b id="barra-n">0</b></button>
 
+<dialog class="visor" id="visor" aria-label="Fotos del taller">
+  <figure class="visor-f"><img id="visor-img" alt=""><figcaption id="visor-txt"></figcaption></figure>
+  <div class="visor-ctrl">
+    <button type="button" id="visor-ant" aria-label="Foto anterior">Anterior</button>
+    <span id="visor-n" aria-live="polite"></span>
+    <button type="button" id="visor-sig" aria-label="Foto siguiente">Siguiente</button>
+    <button type="button" id="visor-x" class="visor-cerrar">Cerrar</button>
+  </div>
+</dialog>
+
 <script src="style.js"></script>
+<script src="animations.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

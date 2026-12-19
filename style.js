@@ -71,8 +71,9 @@ function estado() {
 estado(); setInterval(estado, 60000);
 
 /* Marcas */
-const celda = ([n, f, e], ofi) => '<div class="m-celda' + (ofi ? ' ofi' : '') + '"><small>' + esc(e || '') + '</small><img src="brands/' + f + '.png" alt="' + esc(n) + '" loading="lazy" decoding="async"></div>';
-$('#m-tabla').innerHTML = MARCAS.map((m, i) => celda(m, i < 2)).join('') + REPARA.map(m => celda([m[0], m[1], 'Reparación'])).join('') + '<div class="m-celda mas">Y más marcas, caseras e industriales</div>';
+const celda = ([n, f, e], ofi) => '<div class="m-celda' + (ofi ? ' ofi' : '') + '"><img src="brands/' + f + '.png" alt="' + esc(n) + '" loading="lazy" decoding="async"></div>';
+const grupo = (t, lista, ofi, extra) => '<div class="m-grupo"><h3>' + t + '</h3><div class="m-fila' + (ofi ? ' ofi' : '') + '">' + lista.map(m => celda([m[0], m[1], ''], ofi)).join('') + (extra || '') + '</div></div>';
+$('#m-tabla').innerHTML = grupo('Distribuidor oficial', MARCAS.slice(0, 2), true) + grupo('Venta y reparación', MARCAS.slice(2), false) + grupo('Reparación', REPARA, false, '<div class="m-celda mas">Y más marcas, caseras e industriales</div>');
 
 /* Enlaces de WhatsApp con mensaje listo */
 function pintaWa() { document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); }); }
@@ -101,9 +102,16 @@ function pintaCatalogo() {
     return '<li class="art">' + foto + '<div><span class="art-n">' + esc(i.desc) + '</span><span class="art-m">' + TIPO[i.tipo] + ', ' + esc(i.codigo) + '</span></div><button type="button" data-add="' + esc(i.codigo) + '" aria-pressed="' + en + '" aria-label="' + (en ? 'Quitar ' : 'Agregar ') + esc(i.desc) + (en ? ' de la nota' : ' a la nota') + '">' + (en ? 'Sí' : '+') + '</button></li>';
   }).join('') + (v.length > S.ver ? '<li><button class="cat-mas" type="button" id="ver-mas">Mostrar ' + (v.length - S.ver) + ' más</button></li>' : '');
 }
-$('#filtros').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; S.filtro = b.dataset.f; S.ver = 16; pintaFiltros(); pintaCatalogo(); });
-$('#q').addEventListener('input', e => { S.q = e.target.value.trim(); S.ver = 16; pintaCatalogo(); });
-$('#arts').addEventListener('click', e => { if (e.target.id === 'ver-mas') { S.ver += 16; pintaCatalogo(); } });
+const avisa = (n, d) => document.dispatchEvent(new CustomEvent('tallercito:' + n, { detail: d }));
+$('#filtros').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; S.filtro = b.dataset.f; S.ver = 16; pintaFiltros(); pintaCatalogo(); avisa('filtro'); });
+$('#q').addEventListener('input', e => { S.q = e.target.value.trim(); S.ver = 16; pintaCatalogo(); avisa('filtro'); });
+$('#arts').addEventListener('click', e => {
+  if (e.target.id !== 'ver-mas') return;
+  const antes = S.ver; S.ver += 16; pintaCatalogo();
+  const nuevos = [...$('#arts').children].slice(antes).filter(li => li.classList.contains('art'));
+  nuevos.forEach(li => li.classList.add('nuevo'));
+  const b = nuevos[0] && nuevos[0].querySelector('button'); if (b) b.focus();
+});
 
 /* Nota de cotización */
 const nLineas = () => Object.keys(S.cart).length;
@@ -113,7 +121,7 @@ function alterna(cod) {
   const err = $('#f-error');
   if (S.cart[cod]) delete S.cart[cod];
   else { if (nLineas() >= LIM.lineas) { err.textContent = 'La nota admite ' + LIM.lineas + ' artículos. Envíala y arma otra si necesitas más.'; return; } S.cart[cod] = 1; }
-  err.textContent = ''; guardar(); todo();
+  err.textContent = ''; guardar(); todo(); avisa('nota', { cod, agregado: !!S.cart[cod], total: nLineas() });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) alterna(b.dataset.add); });
 function pintaNota() {

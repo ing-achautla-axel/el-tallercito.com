@@ -225,3 +225,71 @@ figcaption{font-size:13px;font-variation-settings:var(--angosta);color:var(--sua
 .pie p{margin:0}
 .pie-marca{font-weight:900;font-variation-settings:var(--ancho);font-size:26px;text-transform:uppercase;letter-spacing:-.02em}
 .modo{margin-left:auto;background:none;border:0;color:#fff;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:44px;padding:0}
+
+/* Desfile de logotipos bajo la cabecera: fondo blanco en ambos temas porque los logotipos lo piden */
+.desfile{background:#fff;border-bottom:1px solid var(--fina);overflow:hidden;height:64px;display:flex;align-items:center;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.desfile-pista{display:flex;align-items:center;width:max-content}
+.desfile-logo{flex:none;display:grid;place-items:center;height:64px;padding:0 34px}
+.desfile-logo img{max-height:28px;max-width:116px;width:auto;object-fit:contain}
+@media (prefers-reduced-motion:no-preference){
+  .desfile-pista{animation:desfile var(--duracion,90s) linear infinite}
+  .desfile:hover .desfile-pista,.desfile:focus-within .desfile-pista{animation-play-state:paused}
+}
+@keyframes desfile{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.desfile{overflow-x:auto;-webkit-mask:none;mask:none}}
+@media (max-width:520px){.desfile,.desfile-logo{height:52px}.desfile-logo{padding:0 22px}.desfile-logo img{max-height:22px;max-width:92px}}
+
+/* Marcas en tres grupos */
+.m-tabla{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;border:0}
+.m-grupo h3{font-size:16px;font-weight:700;font-variation-settings:var(--normal);letter-spacing:0;margin-bottom:10px;color:var(--suave)}
+.m-fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:1px 0 0 1px}
+.m-fila .m-celda{border:1px solid var(--fina);margin:-1px 0 0 -1px}
+.m-fila.ofi{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.m-celda,.m-celda.ofi{grid-column:auto;grid-template-rows:1fr;min-height:96px;padding:14px}
+.m-celda.ofi{min-height:136px}
+.m-celda.ofi img{max-height:68px}
+@media (max-width:520px){.m-fila{grid-template-columns:repeat(2,minmax(0,1fr))}.m-fila.ofi{grid-template-columns:minmax(0,1fr)}}
+
+/* Garantía resaltada */
+.condiciones li.clave{font-weight:700}
+.condiciones li.clave::before{background:var(--amarillo);height:8px;top:.42em;width:8px;border-radius:50%}
+
+/* Fotos ampliables */
+.ampliar{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ampliar:focus-visible{outline-offset:4px}
+
+/* Sección activa del menú */
+.cab-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+
+/* Visor */
+.visor{border:0;padding:0;background:transparent;max-width:min(1000px,94vw);max-height:94vh;color:#fff}
+.visor::backdrop{background:rgba(5,10,28,.94)}
+.visor-f{margin:0}
+.visor-f img{max-height:78vh;width:auto;max-width:100%;margin:0 auto}
+.visor-f figcaption{color:#fff;font-size:15px;padding:10px 0 0;text-align:center}
+.visor-ctrl{display:flex;justify-content:center;align-items:center;gap:18px;padding-top:8px}
+.visor-ctrl button{min-height:44px;background:none;border:0;color:#fff;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.visor-ctrl span{font-size:14px;opacity:.8;font-variation-settings:var(--angosta)}
+.visor-cerrar{margin-left:18px}
+
+/* Respuesta al tacto: siempre corta, solo transform y opacity */
+@media (prefers-reduced-motion:no-preference){
+  .btn,.art button,.svc button,.cant button,.quitar,.ampliar img{transition:transform .12s ease-out}
+  .btn:active,.art button:active,.cant button:active,.quitar:active{transform:scale(.95)}
+  .ampliar:hover img{transform:scale(1.015)}
+  .pop{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
+  .suelta{animation:suelta .22s ease-out}
+  .salta{animation:salta .34s cubic-bezier(.3,1.6,.5,1)}
+  .marca{animation:marca .6s ease-out}
+  .refresca{animation:refresca .2s ease-out}
+  .art.nuevo{animation:refresca .26s ease-out}
+  .visor[open] .visor-f{animation:visor .22s ease-out}
+  .entra{animation:refresca .2s ease-out}
+  .tema-anim,.tema-anim *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+}
+@keyframes pop{40%{transform:scale(1.14)}}
+@keyframes suelta{50%{transform:scale(.9)}}
+@keyframes salta{45%{transform:translateY(-4px) scale(1.18)}}
+@keyframes marca{from{opacity:.45}}
+@keyframes refresca{from{opacity:0;transform:translateY(4px)}}
+@keyframes visor{from{opacity:0;transform:scale(.96)}}
