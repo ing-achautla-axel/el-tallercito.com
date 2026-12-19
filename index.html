@@ -2,599 +2,176 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Tallercito</title>
-<link rel="icon" type="image/png" href="logo-tallercito.png">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,700;1,8..60,500;1,8..60,700&display=swap" rel="stylesheet">
-<script>try{var l=JSON.parse(localStorage.getItem('ts_look')||'{}'),r=document.documentElement,d=l.modo==='oscuro'||(l.modo!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches);r.setAttribute('data-theme',d?'dark':'light');if(['clasica','taller'].indexOf(l.texto)>=0)r.setAttribute('data-texto',l.texto);if(['suave','costura'].indexOf(l.btn)>=0)r.setAttribute('data-btn',l.btn);if(['patronaje','bordado','hierro','cinta'].indexOf(l.skin)>=0)r.setAttribute('data-skin',l.skin)}catch(e){}</script>
-<link rel="preload" as="image" href="img/fachada.webp" type="image/webp">
+<meta name="claude:search" content="Sitio web de El Tallercito, centro de servicio técnico de máquinas de coser en Comalcalco, Tabasco. Muestra servicios, historia, marcas, un catálogo para armar una cotización y enviarla por WhatsApp, y horario con aviso de abierto o cerrado. Diseño de rótulo azul con letra ancha, reglas finas tipo catálogo impreso y nota de remisión.">
+<meta name="description" content="Centro de servicio técnico especializado en máquinas de coser y refacciones en general. Más de 35 años en Comalcalco, Tabasco.">
+<meta name="theme-color" content="#1f46b3">
+<link rel="icon" href="logo-tallercito.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<script>try{var l=JSON.parse(localStorage.getItem('ts_look')||'{}');if(l.modo==='oscuro')document.documentElement.setAttribute('data-theme','dark');if(l.modo==='claro')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
-<symbol id="i-lista" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></symbol>
-<symbol id="i-carrete" viewBox="0 0 24 24"><path d="M5 4h14M5 20h14"/><path d="M7 4v16M17 4v16"/><path d="M7 8l10 2M7 12l10 2M7 16l10 2"/></symbol>
-<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
-<symbol id="i-oil" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
-<symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8z"/></symbol>
-<symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></symbol>
-<symbol id="i-paint" viewBox="0 0 24 24"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11z"/><path d="M5 2l5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-</defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
 </svg>
 
-<header class="top">
-  <div class="inner">
-    <div class="top-util">
-      <div class="top-info">
-        <span class="hrs"><svg class="i"><use href="#i-clock"/></svg><span data-c="horario-corto">Lun a Vie, 8:00 am a 6:00 pm</span></span>
-        <span class="tel"><svg class="i"><use href="#i-phone"/></svg><span data-c="tel">933 158 4562</span></span>
-        <span class="soc" aria-label="Síguenos en"><a href="https://www.facebook.com/maqts" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i"><use href="#i-fb"/></svg></a><a href="https://m.me/maqts" target="_blank" rel="noopener" aria-label="Messenger"><svg class="i"><use href="#i-chat"/></svg></a></span>
-      </div>
-    </div>
-    <div class="top-r1">
-      <span class="plate"><img alt="Logo de El Tallercito" src="logo-tallercito.png"></span>
-      <div class="brand-wrap">
-        <span class="brand-name">El Tallercito</span>
-        <span class="brand-sub">Servicio técnico de máquinas de coser</span>
-      </div>
-      <button class="top-cart" id="top-cart" type="button" aria-label="Ver mi cotización"><svg class="i"><use href="#i-lista"/></svg><span class="cnt num" id="top-cnt">0</span></button>
-    </div>
-    <div class="top-r2">
-      <div class="hsearch"><input type="search" id="hq" placeholder="¿Qué buscas?" aria-label="Buscar artículo o servicio" autocomplete="off"></div>
-      <button class="cta-order" type="button" id="cta-order"><svg class="i"><use href="#i-lista"/></svg><span class="long">Pedir cotización</span><span class="short">Cotizar</span><span class="cnt num" id="cta-cnt" hidden>0</span></button>
-    </div>
+<a class="skip" href="#catalogo">Ir al catálogo</a>
+
+<header class="cab">
+  <div class="cab-in">
+    <a class="cab-logo" href="#inicio"><img src="logo-tallercito.png" alt="" width="40" height="23">El Tallercito</a>
+    <nav class="cab-nav" aria-label="Secciones">
+      <a href="#servicio">Servicio técnico</a>
+      <a href="#historia">Historia</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="cab-tel" data-wa="Hola, tengo una pregunta." href="https://wa.me/529331584562" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span data-c="tel">933 158 4562</span></a>
   </div>
 </header>
-<div class="navbar"><div class="inner"><nav class="nav" role="tablist" aria-label="Secciones del sitio">
-  <button class="nav-b" role="tab" data-tab="inicio" id="nav-inicio" aria-controls="p-inicio">Inicio</button>
-  <button class="nav-b" role="tab" data-tab="nosotros" id="nav-nosotros" aria-controls="p-nosotros">Nosotros</button>
-  <button class="nav-b" role="tab" data-tab="catalogo" id="nav-catalogo" aria-controls="p-catalogo">Productos y servicios</button>
-  <button class="nav-b" role="tab" data-tab="contacto" id="nav-contacto" aria-controls="p-contacto">Contacto y ubicación</button>
-</nav></div></div>
 
-<div class="crumbs"><div class="inner"><button class="crumb" type="button" data-go="inicio">Inicio</button><span aria-hidden="true">/</span><span id="crumb-cur" aria-current="page">Centro de servicio técnico</span></div></div>
-<aside class="rail" aria-label="Redes y contacto">
-  <a href="https://www.facebook.com/maqts" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i"><use href="#i-fb"/></svg></a>
-  <a href="https://m.me/maqts" target="_blank" rel="noopener" aria-label="Messenger"><svg class="i"><use href="#i-chat"/></svg></a>
-  <a href="https://wa.me/529331584562" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a>
-</aside>
-<main class="main"><div class="inner">
+<main id="inicio">
 
-<!-- INICIO -->
-<section class="panel" id="p-inicio" role="tabpanel" aria-labelledby="nav-inicio">
-  <div class="hero">
-    <div class="hero-txt">
-      <span class="eyebrow">En Comalcalco, Tabasco, desde hace más de 35 años</span>
-      <h1>Tu máquina y tu confianza <em>en buenas manos.</em></h1>
-      <p class="lead">Centro de servicio técnico especializado en máquinas de coser y refacciones en general. Arma tu lista en el sitio y pide tu cotización por WhatsApp al taller.</p>
-      <div class="hero-cta">
-        <button class="btn red" type="button" data-go="catalogo">Ver productos y servicios</button>
-        <button class="btn outline" type="button" data-go="contacto"><svg class="i"><use href="#i-pin"/></svg>Cómo llegar</button>
-      </div>
-      <button class="chev" type="button" id="chev" aria-label="Ir a lo que ofrecemos"><svg class="i"><use href="#i-chev"/></svg></button>
+<section class="portada">
+  <div class="portada-azul">
+    <h1>El<br>Tallercito</h1>
+    <p class="portada-que">Centro de servicio técnico especializado en máquinas de coser y refacciones en general.</p>
+    <div class="portada-acc">
+      <a class="btn" data-wa="Hola, quiero cotizar un servicio para mi máquina." href="https://wa.me/529331584562" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
+      <a class="enlace" href="#catalogo">Ver refacciones y accesorios</a>
     </div>
-    <div class="hero-cut"><div class="hero-ph"><img alt="Fachada de El Tallercito, Reforma 673, Comalcalco" src="img/fachada.webp" width="760" height="792" fetchpriority="high" decoding="async"></div></div>
+    <dl class="portada-datos">
+      <div><dt>Ahora</dt><dd id="estado">Lunes a viernes, de 8:00 am a 6:00 pm</dd></div>
+      <div><dt>Dónde</dt><dd data-c="dir">Reforma 673, Vicente Guerrero, Comalcalco</dd></div>
+      <div><dt>Desde</dt><dd>Hace más de 35 años</dd></div>
+    </dl>
   </div>
-
-  <div class="sec-title" id="cats"><span class="eyebrow">Qué ofrecemos</span><h2 class="h-sec">Servicio técnico, refacciones y accesorios</h2></div>
-  <div class="cat-grid">
-    <article class="cat"><img alt="Banco de trabajo del taller" loading="lazy" src="img/banco.webp"><div class="cat-b"><h3>Servicio técnico</h3><p>Reparación, ajuste y mantenimiento de máquina casera o industrial. Nos adaptamos a lo que necesites.</p><button class="btn red sm" type="button" data-cat="S">Ver más</button></div></article>
-    <article class="cat"><img alt="Cajoneras con refacciones" loading="lazy" src="img/cajoneras.webp"><div class="cat-b"><h3>Refacciones</h3><p>Piezas para tu máquina, con código de catálogo. Te cotizamos al momento.</p><button class="btn red sm" type="button" data-cat="R">Ver más</button></div></article>
-    <article class="cat"><img alt="Hilos y accesorios en exhibición" loading="lazy" src="img/hilos.webp"><div class="cat-b"><h3>Accesorios</h3><p>Hilos, agujas y accesorios de costura para el día a día.</p><button class="btn red sm" type="button" data-cat="A">Ver más</button></div></article>
-  </div>
-
-  <div class="card brands">
-    <div class="sec-title"><span class="eyebrow">Marcas</span><h2 class="h-sec">Con quién trabajamos</h2></div>
-    <div class="bgroup"><span class="lbl">Distribuidor oficial y venta</span><div class="btiles" id="brands-sell"></div></div>
-    <div class="bgroup"><span class="lbl">Reparamos todo tipo de máquina, casera o industrial</span><div class="fixlist" id="brands-fix"></div></div>
-  </div>
-
-  <div class="between row wrap"><h2 class="h-sec">Servicios del taller</h2><button class="link" type="button" data-cat="S">Ver todos</button></div>
-  <div class="svc-grid" id="home-svcs"></div>
-
-  <div class="card">
-    <h2 class="h-sec" style="margin-bottom:12px">Cómo pedir tu cotización</h2>
-    <ol class="steps">
-      <li><b>Regístrate</b><span class="sub">Escribe tu nombre y WhatsApp en el formulario corto.</span></li>
-      <li><b>Arma tu lista</b><span class="sub">Elige servicios, refacciones o accesorios y ajusta cantidades.</span></li>
-      <li><b>Envíala por WhatsApp</b><span class="sub">El sitio genera el mensaje con tu lista listo para mandar.</span></li>
-      <li><b>El taller te cotiza</b><span class="sub">Trato directo: te responden con disponibilidad, precio y tiempo de entrega.</span></li>
-    </ol>
-  </div>
-
-  <div class="card important">
-    <h2 class="h-sec">Importante</h2>
-    <ul>
-      <li>Atendemos de <b data-c="horario">lunes a viernes, de 8:00 am a 6:00 pm</b>.</li>
-      <li>El sitio no muestra precios: cada cotización es personal, por WhatsApp. Atendemos pedidos de entrega inmediata y trato directo.</li>
-      <li>En todo trabajo se requiere 50% de anticipo en mano de obra.</li>
-    </ul>
-  </div>
+  <img class="portada-foto" src="img/fachada.webp" alt="Fachada de El Tallercito en Comalcalco" width="760" height="792">
 </section>
 
-<!-- NOSOTROS -->
-<section class="panel" id="p-nosotros" role="tabpanel" aria-labelledby="nav-nosotros" hidden>
-  <div class="story">
-    <div class="story-txt">
-      <span class="eyebrow">Nuestra historia</span>
-      <h2 class="h-serif xl">Más de 35 años reparando máquinas. Toda una vida <em>construyendo confianza.</em></h2>
-      <p>Hace más de 35 años, en La Perla, Comalcalco, frente al Mercado 27 de Febrero, nació El Tallercito con una convicción que sigue en cada trabajo: <em class="ser">hacer las cosas bien</em> y responderle al cliente con <em class="ser">honestidad.</em></p>
-      <p>Empezamos en esa zona, y con los años esa experiencia consolidó nuestro compromiso con el oficio. Aun así, nuestra prioridad siempre fue <em class="ser">la persona que pone su máquina en nuestras manos.</em></p>
-      <p>Detrás de cada máquina hay trabajo, proyectos, prendas y, muchas veces, <em class="ser">el sustento de una familia.</em> Por eso asumimos cada reparación con la seriedad y el cuidado que merece.</p>
-      <p class="sign">El Tallercito. Tradición, experiencia <em style="font-weight:700">y confianza.</em></p>
-    </div>
-    <div class="stack">
-      <figure class="photo"><img alt="Toldo de El Tallercito: Centro de servicio técnico especializado en máquinas de coser y refacciones" loading="lazy" src="img/toldo.webp"><figcaption>El Tallercito, en Reforma 673, Vicente Guerrero.</figcaption></figure>
-      <figure class="photo"><img alt="Interior del taller con mostrador de refacciones y banco de trabajo" loading="lazy" src="img/mostrador.webp"><figcaption>Mostrador de refacciones y banco de trabajo.</figcaption></figure>
-    </div>
-  </div>
+<p class="rotulo" aria-label="Reparamos Singer, Brother, Yamata, Liberty, Hoseky, Toyama, Janome y Tokina"><span>Singer.</span> <span>Brother.</span> <span>Yamata.</span> <span>Liberty.</span> <span>Hoseky.</span> <span>Toyama.</span> <span>Janome.</span> <span>Tokina.</span></p>
 
-  <div class="sec-title"><span class="eyebrow">Filosofía</span><h2 class="h-serif">Misión y <em>visión</em></h2></div>
-  <div class="mv">
-    <div class="card"><h3>Misión</h3><p>Brindar servicios de mantenimiento y reparación de máquinas de coser con calidad, honestidad y compromiso, ofreciendo <em class="ser">atención cercana,</em> soluciones confiables y respaldo en cada trabajo.</p></div>
-    <div class="card"><h3>Visión</h3><p>Consolidarnos como un taller de referencia en Comalcalco y la región por la calidad de nuestro trabajo, la confianza de nuestros clientes y la excelencia en el servicio. Buscamos crecer y modernizarnos sin perder la cercanía, la honestidad y el compromiso que nos han distinguido.</p></div>
-  </div>
-
-  <div class="sec-title"><h2 class="h-serif">Los valores que <em>nos guían</em></h2></div>
-  <div class="vgrid">
-    <div class="card vcard"><svg class="i"><use href="#i-users"/></svg><h3>Servicio amable</h3><p class="sub">Atendemos con disposición y respeto, y buscamos entender lo que necesitas.</p></div>
-    <div class="card vcard"><svg class="i"><use href="#i-clock"/></svg><h3>Compromiso y puntualidad</h3><p class="sub">Respetamos los acuerdos y los tiempos de entrega, y avisamos si surge un imprevisto.</p></div>
-    <div class="card vcard"><svg class="i"><use href="#i-chat"/></svg><h3>Atención cercana</h3><p class="sub">Escuchamos y explicamos qué se hizo y qué puedes esperar.</p></div>
-    <div class="card vcard"><svg class="i"><use href="#i-wrench"/></svg><h3>Profesionalismo y experiencia</h3><p class="sub">Diagnosticamos y trabajamos con criterio y cuidado.</p></div>
-    <div class="card vcard"><svg class="i"><use href="#i-gear"/></svg><h3>Mejora continua</h3><p class="sub">Nos actualizamos ante las nuevas máquinas y sus mecanismos.</p></div>
-  </div>
-
-  <div class="promise">
-    <div><span class="eyebrow">Lo que puedes esperar</span><h2 style="margin-top:6px">Nuestra promesa de <em>servicio</em></h2></div>
-    <div class="pgrid2">
-      <div class="pitem"><h3><svg class="i"><use href="#i-shield"/></svg>Garantía y respaldo</h3><p>Los servicios tienen garantía por escrito. En compras especiales te comunicamos las condiciones antes de cerrar.</p></div>
-      <div class="pitem"><h3><svg class="i"><use href="#i-clock"/></svg>Tiempos de entrega claros</h3><p>Te damos el tiempo estimado y te informamos si hay demora.</p></div>
-      <div class="pitem"><h3><svg class="i"><use href="#i-chat"/></svg>Seguimiento posventa</h3><p>Te escribimos para saber cómo te fue y atender tus dudas.</p></div>
-      <div class="pitem"><h3><svg class="i"><use href="#i-check"/></svg>Trabajo transparente</h3><p>Te explicamos el diagnóstico y el costo antes de proceder.</p></div>
-    </div>
-  </div>
-
-  <div class="slogan">“Tu máquina, y tu confianza <em>en buenas manos.</em>”</div>
-</section>
-
-<!-- CATÁLOGO -->
-<section class="panel" id="p-catalogo" role="tabpanel" aria-labelledby="nav-catalogo" hidden>
-  <div class="sec-title">
-    <h2 class="h-page">Productos y servicios</h2>
-    <p class="sub" id="cat-status"></p>
-  </div>
-  <div id="gate-wrap"></div>
-  <div class="cat-layout">
-    <div class="panel" style="gap:12px">
-      <div class="searchbox"><input type="search" id="q" placeholder="Buscar por nombre o código" aria-label="Buscar productos y servicios" autocomplete="off"></div>
-      <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
-      <div class="resbar"><span id="res-count" class="num" aria-live="polite"></span><label for="sort">Ordenar por <select id="sort"><option value="codigo">Código</option><option value="nombre">Nombre A–Z</option></select></label></div>
-      <div id="plist"></div>
-    </div>
-    <aside class="card order-card" id="order-card" aria-label="Tu cotización"></aside>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section class="panel" id="p-contacto" role="tabpanel" aria-labelledby="nav-contacto" hidden>
-  <div class="sec-title"><h2 class="h-page">Contacto y ubicación</h2></div>
-  <div class="loc">
-    <div class="panel">
-      <div class="card">
-        <h2 class="h-sec" style="margin-bottom:12px">Escríbenos</h2>
-        <div class="contact-list" id="contact-list"></div>
-      </div>
-      <div class="card hours"><svg class="i"><use href="#i-clock"/></svg><div><b>Horario de atención</b><span data-c="horario">Lunes a viernes, 8:00 am a 6:00 pm</span></div></div>
-      <div class="card important">
-        <h2 class="h-sec">Importante</h2>
-        <ul>
-          <li>Para cotizar una refacción o un servicio, usa la pestaña Productos y servicios.</li>
-          <li>Si vienes con tu máquina, escríbenos antes para confirmar que haya alguien en el taller.</li>
-          <li>En todo trabajo se requiere 50% de anticipo en mano de obra.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="mapcard" id="mapcard">
-      <div class="grid-bg"></div>
-      <div class="pin"><svg class="i"><use href="#i-pin"/></svg></div>
-      <div>
-        <h2>El Tallercito</h2>
-        <address data-c="dir">Reforma 673, Vicente Guerrero,<br>86350 Comalcalco, Tabasco</address>
-      </div>
-      <div class="hero-cta" style="margin-top:auto">
-        <a class="btn red" id="lnk-dir" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>Cómo llegar</a>
-        <a class="btn ghost" id="lnk-maps" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Abrir en Google Maps</a>
-      </div>
+<section class="servicio" id="servicio">
+  <div class="caja">
+    <header class="sec-cab">
+      <h2>Servicio técnico</h2>
+      <p>Máquina casera o industrial, de cualquier marca. Nos adaptamos a lo que necesites.</p>
+    </header>
+    <ol class="svc" id="svc"></ol>
+    <div class="condiciones">
+      <h3>Condiciones del servicio</h3>
+      <ul>
+        <li>Los servicios tienen garantía por escrito: 40 días en reparación y ajuste, 2 meses en mantenimiento.</li>
+        <li>Te explicamos el diagnóstico y el costo antes de proceder.</li>
+        <li>Te damos el tiempo estimado de entrega y te avisamos si hay demora.</li>
+        <li>En todo trabajo se requiere 50% de anticipo en mano de obra.</li>
+        <li>En compras especiales te comunicamos las condiciones antes de cerrar.</li>
+        <li>Después de la entrega te escribimos para saber cómo te fue.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-</div></main>
-
-<footer class="sitefoot"><div class="inner">
-  <div class="foot-grid">
-    <div><span class="plate"><img alt="Logo de El Tallercito" src="logo-tallercito.png"></span><p>Centro de servicio técnico especializado en máquinas de coser y refacciones en general. Más de 35 años en Comalcalco, Tabasco.</p></div>
-    <div><h3>Navegar</h3><ul>
-      <li><button class="fl" type="button" data-go="inicio">Inicio</button></li>
-      <li><button class="fl" type="button" data-go="nosotros">Nosotros</button></li>
-      <li><button class="fl" type="button" data-go="catalogo">Productos y servicios</button></li>
-      <li><button class="fl" type="button" data-go="contacto">Contacto y ubicación</button></li></ul></div>
-    <div><h3>Contacto</h3><ul>
-      <li>Teléfono y WhatsApp: <span data-c="tel">933 158 4562</span></li>
-      <li data-c="dir">Reforma 673, Vicente Guerrero, 86350 Comalcalco, Tab.</li>
-      <li data-c="horario">Lunes a viernes, 8:00 am a 6:00 pm</li></ul></div>
-    <div><h3>Síguenos</h3><ul>
-      <li><a data-c="fb" href="https://www.facebook.com/maqts" target="_blank" rel="noopener">Facebook de El Tallercito</a></li>
-      <li><a data-c="msg" href="https://m.me/maqts" target="_blank" rel="noopener">Messenger</a></li></ul></div>
+<section class="historia" id="historia">
+  <div class="caja hist">
+    <div class="hist-txt">
+      <h2>Nuestra historia</h2>
+      <p class="hist-entrada">Hace más de 35 años, en La Perla, Comalcalco, frente al Mercado 27 de Febrero, nació El Tallercito con una convicción que sigue en cada trabajo: hacer las cosas bien y responderle al cliente con honestidad.</p>
+      <p>Empezamos en esa zona, y con los años esa experiencia consolidó nuestro compromiso con el oficio. Aun así, nuestra prioridad siempre fue la persona que pone su máquina en nuestras manos.</p>
+      <p>Detrás de cada máquina hay trabajo, proyectos, prendas y, muchas veces, el sustento de una familia. Por eso asumimos cada reparación con la seriedad y el cuidado que merece.</p>
+      <p class="firma">El Tallercito. Tradición, experiencia y confianza.</p>
+    </div>
+    <figure class="hist-f1"><img src="img/banco.webp" alt="Banco de trabajo con herramientas" loading="lazy" width="640" height="479"><figcaption>Banco de trabajo.</figcaption></figure>
+    <figure class="hist-f2"><img src="img/hilos.webp" alt="Conos de hilo de colores en la pared del local" loading="lazy" width="640" height="480"><figcaption>Hilos y accesorios a la vista.</figcaption></figure>
+    <figure class="hist-f3"><img src="img/cajoneras.webp" alt="Cajoneras con refacciones" loading="lazy" width="640" height="479"><figcaption>Refacciones, cajón por cajón.</figcaption></figure>
   </div>
-  <div class="foot-bar">El Tallercito. Tradición, experiencia y confianza.</div>
-</div></footer>
+</section>
 
-<div class="wafab" id="wafab">
-  <div class="bub" id="wa-bub"><a href="#" id="wa-bub-link" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">¡Hola! ¿Tiene dudas?</a><button type="button" id="wa-close" aria-label="Cerrar mensaje"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <a class="btn-wa" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a>
-</div>
-
-<div class="savebar" id="savebar" hidden>
-  <div class="savebar-in">
-    <div><span class="lbl">Tu cotización: <span id="sb-n" class="num">0</span></span></div>
-    <button class="btn red" type="button" id="sb-go">Ver cotización</button>
+<section class="marcas" id="marcas">
+  <div class="caja">
+    <header class="sec-cab">
+      <h2>Marcas</h2>
+      <p>Somos distribuidor oficial de REACH y Dinnek, y vendemos Brother y Singer. Reparamos todas.</p>
+    </header>
+    <div class="m-tabla" id="m-tabla"></div>
   </div>
-</div>
+</section>
 
-<nav class="tabbar" aria-label="Secciones del sitio">
-  <div class="tabbar-in" role="tablist">
-    <button class="tab" role="tab" data-tab="inicio" id="tb-inicio" aria-controls="p-inicio"><svg class="i"><use href="#i-home"/></svg>Inicio</button>
-    <button class="tab" role="tab" data-tab="nosotros" id="tb-nosotros" aria-controls="p-nosotros"><svg class="i"><use href="#i-users"/></svg>Nosotros</button>
-    <button class="tab" role="tab" data-tab="catalogo" id="tb-catalogo" aria-controls="p-catalogo"><svg class="i"><use href="#i-carrete"/></svg>Productos</button>
-    <button class="tab" role="tab" data-tab="contacto" id="tb-contacto" aria-controls="p-contacto"><svg class="i"><use href="#i-pin"/></svg>Contacto</button>
+<section class="catalogo" id="catalogo">
+  <div class="caja">
+    <header class="sec-cab">
+      <h2>Catálogo para cotizar</h2>
+      <p>Agrega lo que necesites a la nota y envíala por WhatsApp. Te respondemos con precio, disponibilidad y tiempo de entrega. Pedidos de entrega inmediata y trato directo.</p>
+    </header>
+    <div class="cat">
+      <div class="cat-lista">
+        <div class="cat-ctrl">
+          <div class="filtros" role="tablist" aria-label="Tipo de artículo" id="filtros"></div>
+          <label class="buscar"><span class="vh">Buscar en el catálogo</span><input id="q" type="search" placeholder="Buscar por nombre o código" autocomplete="off"></label>
+        </div>
+        <p class="cat-estado" id="cat-estado" aria-live="polite">Cargando catálogo</p>
+        <ul class="arts" id="arts"></ul>
+      </div>
+
+      <aside class="nota" id="nota" aria-labelledby="nota-t">
+        <div class="nota-cab">
+          <p class="nota-neg">El Tallercito</p>
+          <h3 id="nota-t">Nota de cotización</h3>
+          <button class="nota-x" type="button" id="nota-x" aria-label="Cerrar la nota">Cerrar</button>
+        </div>
+        <table class="nota-t">
+          <thead><tr><th>Cant.</th><th>Descripción</th><th><span class="vh">Quitar</span></th></tr></thead>
+          <tbody id="nota-filas"></tbody>
+        </table>
+        <form class="nota-f" id="form" novalidate>
+          <label>Nombre<input id="f-nombre" name="nombre" autocomplete="given-name" maxlength="40" required></label>
+          <label>WhatsApp<input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="10 dígitos" required></label>
+          <label class="ancho">Marca y modelo de tu máquina, si aplica<input id="f-nota" name="nota" maxlength="120"></label>
+          <p class="f-error ancho" id="f-error" aria-live="polite"></p>
+          <button class="btn ancho" type="submit">Preparar mensaje</button>
+          <a class="btn ancho" id="enviar" href="#" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-wa"/></svg>Abrir WhatsApp y enviar</a>
+          <p class="f-nota ancho">Estos datos no se guardan en el sitio; solo van en el mensaje que tú envías.</p>
+        </form>
+      </aside>
+    </div>
   </div>
-</nav>
-<div class="toast" id="toast" role="status" hidden></div>
+</section>
 
-<script>
-/* ============ Configuración ============
-   En el sitio publicado define antes de este script:
-   window.TALLERCITO_SITE = { supabaseUrl:'https://xxxx.supabase.co', anonKey:'<anon public>', mapaEmbebido:true,
-     logos:{ reach:'data:image/png;base64,...', dinnek:'...', brother:'...', singer:'data:image/png;base64,...' } };
-   El catálogo se lee de la vista pública "catalogo_publico" (sin costos). Los datos del formulario NO se guardan en la base. */
-const CFG = Object.assign({
-  supabaseUrl: 'https://xizbovcpjhfopaoratec.supabase.co',
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhpemJvdmNwamhmb3Bhb3JhdGVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIxNjM0NTYsImV4cCI6MjEwNzczOTQ1Nn0.8FjnA2CR9GxlGeOUJaG35fkMosF2kDzTTHDowsTLkP4',
-  whatsapp: '9331584562',
-  mapaEmbebido: true,            // true en el sitio publicado para mostrar el mapa de Google dentro de la página
-  logos: { reach: 'brands/reach.png', dinnek: 'brands/dinnek.png', brother: 'brands/brother.png', singer: 'brands/singer.png', yamata: 'brands/yamata.png', liberty: 'brands/liberty.png', hoseky: 'brands/hoseki.png', toyama: 'brands/toyama.png', janome: 'brands/janome.png', tokina: 'brands/tokina.png', yamato: 'brands/yamato.png', juki: 'brands/juki.png', pfaff: 'brands/pfaff.png', bernina: 'brands/bernina.png', zoje: 'brands/zoje.png' }
-}, window.TALLERCITO_SITE || {});
+<section class="ubicacion" id="ubicacion">
+  <div class="caja ubi">
+    <div class="ubi-txt">
+      <h2>Ubicación y horario</h2>
+      <p class="ubi-dir" data-c="dir">Reforma 673, Vicente Guerrero, 86350 Comalcalco, Tabasco</p>
+      <table class="horario" id="horario">
+        <tr><th>Lunes a viernes</th><td data-c="horario">8:00 am a 6:00 pm</td></tr>
+        <tr><th>Sábado y domingo</th><td>Cerrado</td></tr>
+      </table>
+      <p>Si vienes con tu máquina, escríbenos antes para confirmar que haya alguien en el taller.</p>
+      <p class="ubi-tel"><span>Teléfono y WhatsApp</span><a data-wa="Hola, ¿hay alguien en el taller hoy?" href="https://wa.me/529331584562" target="_blank" rel="noopener" data-c="tel">933 158 4562</a></p>
+      <p class="ubi-links"><a id="l-dir" href="https://www.google.com/maps/dir/?api=1&destination=EL%20TALLERCITO%2C%20Comalcalco%2C%20Tabasco" target="_blank" rel="noopener">Abrir en Google Maps</a><a data-c="fb" href="https://www.facebook.com/maqts" target="_blank" rel="noopener">Facebook</a><a data-c="msg" href="https://m.me/maqts" target="_blank" rel="noopener">Messenger</a></p>
+    </div>
+    <div class="mapa" id="mapa"><img src="img/toldo.webp" alt="Toldo azul de El Tallercito sobre la entrada" loading="lazy" width="900" height="700"></div>
+  </div>
+</section>
 
-const LINKS = {
-  facebook: 'https://www.facebook.com/maqts',
-  messenger: 'https://m.me/maqts',
-  maps: 'https://maps.app.goo.gl/5qMYJJwhof2kW7Lg8',
-  dir: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('EL TALLERCITO, Reforma 673, Vicente Guerrero, 86350 Comalcalco, Tab.'),
-  embed: 'https://www.google.com/maps?q=' + encodeURIComponent('EL TALLERCITO, Reforma 673, Vicente Guerrero, 86350 Comalcalco, Tab.') + '&output=embed'
-};
-const LIMITS = { lineas: 15, cantidad: 10, cooldownMs: 45000 };
-const FALLBACK = [
-  { codigo: 'ET-001', tipo: 'S', desc: 'Reparación', foto: '' },
-  { codigo: 'ET-002', tipo: 'S', desc: 'Ajuste General', foto: '' },
-  { codigo: 'ET-003', tipo: 'S', desc: 'Mantenimiento General', foto: '' }
-];
-const TIPO = { S: 'Servicio', A: 'Accesorio', R: 'Refacción' };
-const SVC_INFO = {
-  'ET-001': ['wrench', 'Para cuando la máquina falla o dejó de coser. Se revisa y se repara.'],
-  'ET-002': ['gear', 'Calibración para que la máquina vuelva a coser parejo.'],
-  'ET-003': ['oil', 'Limpieza, lubricación y revisión completa de la máquina.']
-};
-/* Servicios que se muestran en la página principal aunque no estén en la lista de precios. Sin precio, invitan a cotizar por WhatsApp. */
-const SVC_EXTRA = [
-  { desc: 'Pintura General', icon: 'paint', info: 'Renovamos el acabado y la pintura de tu máquina para que luzca como nueva. Cuéntanos qué necesitas y te cotizamos.' }
-];
-/* Distribuidores oficiales al comienzo (el tercer valor true agrega la etiqueta) */
-const VENDEMOS = [['REACH', 'reach', true], ['Dinnek', 'dinnek', true], ['Brother', 'brother'], ['Singer', 'singer']];
-const REPARAMOS = [['Singer', 'singer'], ['Brother', 'brother'], ['Yamata', 'yamata'], ['Liberty', 'liberty'], ['Hoseky', 'hoseky'], ['Toyama', 'toyama'], ['Janome', 'janome'], ['Tokina', 'tokina'], ['Yamato', 'yamato'], ['Juki', 'juki'], ['Pfaff', 'pfaff'], ['Bernina', 'bernina'], ['Zoje', 'zoje']];
+</main>
 
-try { const f = new URLSearchParams(location.search).get('fuente'); if (f) document.documentElement.setAttribute('data-serif', f); } catch (e) { }
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const ico = (n, cls) => '<svg class="i ' + (cls || '') + '"><use href="#i-' + n + '"/></svg>';
-const store = {
-  get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } },
-  set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
-};
-const digits = v => String(v || '').replace(/\D/g, '');
-const S = { items: [], status: 'cargando', tab: 'inicio', filter: 'all', sort: 'codigo', q: '', cart: {}, contact: store.get('ts_contacto'), editing: false, wa: digits(CFG.whatsapp), last: store.get('ts_ultimo') || 0 };
-const waNumber = () => { const d = S.wa; if (!d) return ''; return d.length === 10 ? '52' + d : d; };
+<footer class="pie">
+  <div class="caja pie-in">
+    <p class="pie-marca">El Tallercito</p>
+    <p>Tu máquina, y tu confianza en buenas manos.</p>
+    <button class="modo" id="modo" type="button">Ver en modo oscuro</button>
+  </div>
+</footer>
 
-/* ============ Datos (Supabase, solo lectura pública) ============ */
-async function sb(path) {
-  const r = await fetch(CFG.supabaseUrl.replace(/\/+$/, '') + path, { headers: { apikey: CFG.anonKey, Authorization: 'Bearer ' + CFG.anonKey } });
-  if (!r.ok) throw new Error('Error ' + r.status);
-  return r.json();
-}
-const INFO0 = { fb: LINKS.facebook, msg: LINKS.messenger };
-function aplicarInfo(i) {
-  if (!i) return;
-  const tel = digits(i.telefono || '');
-  if (tel.length >= 10) { S.wa = tel; CFG.whatsapp = tel; }
-  const t10 = S.wa.slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
-  const hor = String(i.horario || '').trim(), dir = String(i.direccion || '').trim();
-  const fb = /^https:\/\/(www\.|m\.)?facebook\.com\/[\w.\-]+\/?$/i.test(String(i.facebook || '').trim()) ? String(i.facebook).trim() : '';
-  const q = (c, fn) => document.querySelectorAll('[data-c="' + c + '"]').forEach(fn);
-  q('tel', e => { e.textContent = t10; });
-  if (hor) { q('horario', e => { e.textContent = hor; }); q('horario-corto', e => { e.textContent = hor; }); }
-  if (dir) {
-    q('dir', e => { e.textContent = dir; });
-    LINKS.dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('EL TALLERCITO, ' + dir);
-    LINKS.embed = 'https://www.google.com/maps?q=' + encodeURIComponent('EL TALLERCITO, ' + dir) + '&output=embed';
-    LINKS.maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('EL TALLERCITO, ' + dir);
-    if (/^https:\/\/(maps\.app\.goo\.gl|www\.google\.com\/maps|goo\.gl\/maps)\//i.test(String(i.maps || ''))) LINKS.maps = String(i.maps).trim();
-  }
-  if (fb) {
-    const h = fb.replace(/\/$/, '').split('/').pop();
-    LINKS.facebook = fb; LINKS.messenger = 'https://m.me/' + h;
-    q('fb', e => { e.href = fb; }); q('msg', e => { e.href = LINKS.messenger; });
-  }
-  try { renderContact(); renderLoc(); renderWa(); } catch (e) {  }
-}
-async function loadInfo() {
-  try {
-    const r = await fetch(CFG.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/contacto_publico', { method: 'POST', headers: { apikey: CFG.anonKey, Authorization: 'Bearer ' + CFG.anonKey, 'Content-Type': 'application/json' }, body: '{}' });
-    if (r.ok) aplicarInfo(await r.json());
-  } catch (e) { }
-}
-async function loadData() {
-  if (!CFG.supabaseUrl || !CFG.anonKey) { S.items = FALLBACK.slice(); S.status = 'sinconfig'; return; }
-  try {
-    const rows = await sb('/rest/v1/catalogo_publico?select=codigo,tipo,descripcion,foto&order=codigo.asc&limit=1000');
-    S.items = (rows || []).filter(r => TIPO[r.tipo]).map(r => ({ codigo: r.codigo, tipo: r.tipo, desc: r.descripcion, foto: r.foto || '' }));
-    S.status = 'ok';
-  } catch (e) { S.items = FALLBACK.slice(); S.status = 'error'; }
-  Object.keys(S.cart).forEach(k => { const it = S.items.find(x => x.codigo === k); if (!it) delete S.cart[k]; });
-}
+<button class="barra" id="barra" type="button" hidden>Ver nota de cotización <b id="barra-n">0</b></button>
 
-/* ============ Pestañas ============ */
-const TABS = ['inicio', 'nosotros', 'catalogo', 'contacto'];
-const CRUMB = { inicio: 'Centro de servicio técnico', nosotros: 'Nosotros', catalogo: 'Productos y servicios', contacto: 'Contacto y ubicación' };
-function setTab(t, push) {
-  if (!TABS.includes(t)) t = 'inicio';
-  S.tab = t; $('#crumb-cur').textContent = CRUMB[t];
-  TABS.forEach(x => { $('#p-' + x).hidden = x !== t; });
-  $$('[data-tab]').forEach(b => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
-  if (push !== false) { try { history.replaceState(null, '', '#' + t); } catch (e) { location.hash = t; } }
-  window.scrollTo({ top: 0 });
-  renderSavebar();
-}
-function goCat(f) { S.filter = f; setTab('catalogo'); renderChips(); renderList(); }
-document.addEventListener('click', e => {
-  const tb = e.target.closest('[data-tab]'); if (tb) { setTab(tb.dataset.tab); return; }
-  const go = e.target.closest('[data-go]'); if (go) { setTab(go.dataset.go); return; }
-  const ct = e.target.closest('[data-cat]'); if (ct) { goCat(ct.dataset.cat); return; }
-});
-window.addEventListener('hashchange', () => setTab(location.hash.slice(1), false));
-
-/* ============ Inicio ============ */
-function renderHome() {
-  const svcs = S.items.filter(i => i.tipo === 'S').slice(0, 6);
-  const wa = t => waNumber() ? 'https://wa.me/' + waNumber() + '?text=' + encodeURIComponent(t) : '#';
-  const card = (icon, name, info, q) => '<div class="card svc"><span class="svc-ic">' + ico(icon) + '</span><h3 class="h-sec" style="font-size:24px">' + esc(name) + '</h3><p class="sub">' + esc(info) + '</p><div class="quote">Cotización personal</div><a class="btn wa sm" href="' + wa('Hola, quiero cotizar el servicio de ' + q + '.') + '" target="_blank" rel="noopener">' + ico('wa') + 'Cotizar por WhatsApp</a></div>';
-  let h = svcs.map(s => { const info = SVC_INFO[s.codigo] || ['wrench', 'Servicio del taller. Escríbenos y te explicamos el alcance.']; return card(info[0], s.desc, info[1], s.desc); }).join('');
-  SVC_EXTRA.forEach(x => { if (!svcs.some(s => norm(s.desc) === norm(x.desc))) h += card(x.icon, x.desc, x.info, x.desc); });
-  $('#home-svcs').innerHTML = h;
-}
-function renderBrands() {
-  const logo = (k, name) => CFG.logos && CFG.logos[k] ? '<img alt="' + esc(name) + '" loading="lazy" decoding="async" src="' + esc(CFG.logos[k]) + '">' : esc(name);
-  $('#brands-sell').innerHTML = VENDEMOS.map(b => '<div class="btile' + (b[2] ? ' off' : '') + '">' + logo(b[1], b[0]) + (b[2] ? '<small>Distribuidor oficial</small>' : '') + '</div>').join('');
-  $('#brands-fix').innerHTML = REPARAMOS.map(b => '<span class="fx">' + logo(b[1], b[0]) + '</span>').join('') + '<span>y más</span>';
-}
-
-/* ============ Catálogo ============ */
-function statusText() {
-  if (S.status === 'cargando') return 'Cargando lista…';
-  if (S.status === 'error') return 'No se pudo cargar la lista completa. Se muestran los servicios de referencia.';
-  if (S.status === 'sinconfig') return 'Vista de ejemplo con los servicios del taller. Los productos aparecen aquí cuando el sitio se conecta a la base de datos.';
-  return 'Pedidos de entrega inmediata y trato directo. Cada cotización es personal, por WhatsApp.';
-}
-function renderGate() {
-  const w = $('#gate-wrap');
-  if (S.contact && !S.editing) {
-    w.innerHTML = '<div class="reg-chip"><span>' + ico('check') + ' Cotización a nombre de ' + esc(S.contact.nombre) + ', tel. ' + esc(S.contact.tel) + '</span><button class="link" type="button" id="g-edit" style="color:inherit">Cambiar datos</button></div>';
-    $('#g-edit').onclick = () => { S.editing = true; renderGate(); };
-    return;
-  }
-  const c = S.contact || {};
-  w.innerHTML = '<form class="card gate" id="gate" novalidate><div class="gate-top"><span class="gate-ic">' + ico('lock') + '</span><div><h3 class="h-sec" style="font-size:22px">Antes de armar tu cotización</h3><p class="sub">Llena este formulario corto para poder agregar productos. Sirve para que el taller sepa quién escribe y evitar pedidos falsos. Los datos solo van en el mensaje de WhatsApp, no se guardan en el sitio.</p></div></div>' +
-    '<div class="grid2" style="margin-top:14px"><div class="field"><label for="g-nombre">Tu nombre</label><input type="text" id="g-nombre" autocomplete="name" maxlength="60" value="' + esc(c.nombre || '') + '"><span class="err" id="e-nombre"></span></div>' +
-    '<div class="field"><label for="g-tel">Tu WhatsApp (10 dígitos)</label><input type="tel" id="g-tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="993 123 4567" value="' + esc(c.tel || '') + '"><span class="err" id="e-tel"></span></div>' +
-    '<div class="field"><label for="g-int">¿Qué te interesa?</label><select id="g-int">' + ['Reparar o dar mantenimiento a mi máquina', 'Comprar refacciones o accesorios', 'Comprar una máquina', 'Otro'].map(o => '<option' + (c.interes === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></div></div>' +
-    '<div class="hp" aria-hidden="true"><label for="g-web">No llenar este campo</label><input type="text" id="g-web" tabindex="-1" autocomplete="off"></div>' +
-    '<div class="row wrap" style="margin-top:14px"><button class="btn primary" type="submit">Continuar a la lista</button>' + (S.contact ? '<button class="btn" type="button" id="g-cancel">Cancelar</button>' : '') + '</div></form>';
-  $('#gate').addEventListener('submit', e => {
-    e.preventDefault();
-    if ($('#g-web').value) return;
-    const nombre = $('#g-nombre').value.trim().replace(/\s+/g, ' '), tel = digits($('#g-tel').value);
-    let ok = true;
-    $('#e-nombre').textContent = ''; $('#e-tel').textContent = '';
-    if (nombre.length < 3 || !/\p{L}/u.test(nombre)) { $('#e-nombre').textContent = 'Escribe tu nombre.'; ok = false; }
-    if (!(tel.length === 10 || (tel.length === 12 && tel.startsWith('52')))) { $('#e-tel').textContent = 'Escribe los 10 dígitos de tu WhatsApp.'; ok = false; }
-    if (!ok) return;
-    S.contact = { nombre, tel: tel.slice(-10), interes: $('#g-int').value };
-    store.set('ts_contacto', S.contact); S.editing = false;
-    renderAll(); toast('Listo, ya puedes armar tu cotización');
-  });
-  const cn = $('#g-cancel'); if (cn) cn.onclick = () => { S.editing = false; renderGate(); };
-}
-function renderChips() {
-  const cnt = t => S.items.filter(i => t === 'all' || i.tipo === t).length;
-  const defs = [['all', 'Todo'], ['S', 'Servicios'], ['A', 'Accesorios'], ['R', 'Refacciones']].filter(d => d[0] === 'all' || cnt(d[0]) || d[0] === S.filter);
-  $('#chips').innerHTML = defs.map(d => '<button class="chip" type="button" data-f="' + d[0] + '" aria-pressed="' + (S.filter === d[0]) + '">' + d[1] + ' <span class="ct">' + cnt(d[0]) + '</span></button>').join('');
-}
-function renderList() {
-  const q = norm(S.q.trim());
-  const list = S.items.filter(i => (S.filter === 'all' || i.tipo === S.filter) && (!q || norm(i.desc).includes(q) || norm(i.codigo).includes(q)));
-  const srt = { codigo: (a, b) => a.codigo.localeCompare(b.codigo), nombre: (a, b) => a.desc.localeCompare(b.desc, 'es') };
-  list.sort(srt[S.sort] || srt.codigo);
-  const rc = $('#res-count'); if (rc) rc.textContent = S.status === 'cargando' ? '' : (list.length ? 'Resultados 1–' + list.length + ' de ' + list.length : 'Sin resultados');
-  const box = $('#plist');
-  if (S.status === 'cargando') { box.innerHTML = '<div class="card empty"><strong>Cargando</strong><span>Un momento, estamos trayendo la lista.</span></div>'; return; }
-  if (!list.length) {
-    const none = !q && S.filter !== 'S' && S.filter !== 'all' ? true : (!S.items.filter(i => i.tipo !== 'S').length && !q);
-    box.innerHTML = '<div class="card empty"><strong>' + (none ? 'Pronto más productos' : 'Sin resultados') + '</strong><span>' + (none ? 'Todavía no hay artículos publicados en esta categoría. Pregúntanos por WhatsApp.' : 'Prueba con otra palabra o cambia el filtro.') + '</span></div>';
-    return;
-  }
-  const reg = !!S.contact;
-  box.innerHTML = '<div class="pgrid">' + list.map(i => {
-    const inc = S.cart[i.codigo];
-    const ph = i.foto ? '<img loading="lazy" alt="' + esc(i.desc) + '" src="' + esc(i.foto) + '">' : (i.tipo === 'S' ? esc(i.codigo.replace('ET-', '')) : ico('carrete'));
-    const btn = reg
-      ? '<button class="btn primary sm block" type="button" data-add="' + esc(i.codigo) + '">' + ico('plus') + (inc ? 'Agregar otro' : 'Agregar a mi cotización') + '</button>'
-      : '<button class="btn sm block" type="button" data-unlock>' + ico('lock') + 'Llena el formulario</button>';
-    return '<article class="pcard"><div class="ph' + (!i.foto && i.tipo === 'S' ? ' svc' : '') + '">' + ph + '</div><div class="pbody"><div class="row between"><span class="tag t-' + i.tipo + '">' + TIPO[i.tipo] + '</span><span class="code">' + esc(i.codigo) + '</span></div><h3>' + esc(i.desc) + '</h3><div class="foot">' + (inc ? '<span class="in-cart">En tu cotización × ' + inc.cant + '</span>' : '') + btn + '</div></div></article>';
-  }).join('') + '</div>';
-}
-$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; S.filter = b.dataset.f; renderChips(); renderList(); });
-$('#sort').addEventListener('change', e => { S.sort = e.target.value; renderList(); });
-function setQuery(v, from) {
-  S.q = v;
-  if (from !== 'q') $('#q').value = v;
-  if (from !== 'hq') $('#hq').value = v;
-  renderList();
-}
-$('#q').addEventListener('input', e => setQuery(e.target.value, 'q'));
-$('#hq').addEventListener('input', e => { if (S.tab !== 'catalogo' && e.target.value.trim()) { S.filter = 'all'; setTab('catalogo'); renderChips(); } setQuery(e.target.value, 'hq'); });
-$('#plist').addEventListener('click', e => {
-  const a = e.target.closest('[data-add]'); if (a) { addItem(a.dataset.add); return; }
-  if (e.target.closest('[data-unlock]')) { $('#gate-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = $('#g-nombre'); if (f) f.focus(); }
-});
-
-/* ============ Pedido ============ */
-const cartLines = () => Object.values(S.cart);
-const cartCount = () => cartLines().reduce((s, l) => s + l.cant, 0);
-function addItem(code) {
-  if (!S.contact) return;
-  const it = S.items.find(x => x.codigo === code); if (!it) return;
-  const l = S.cart[code];
-  if (l) { if (l.cant >= LIMITS.cantidad) { toast('Máximo ' + LIMITS.cantidad + ' por artículo'); return; } l.cant++; }
-  else { if (cartLines().length >= LIMITS.lineas) { toast('Máximo ' + LIMITS.lineas + ' artículos distintos por cotización'); return; } S.cart[code] = { codigo: code, desc: it.desc, tipo: it.tipo, cant: 1 }; }
-  renderCart(); renderList(); renderSavebar();
-  toast(it.desc + ' agregado a tu cotización');
-}
-function buildMessage() {
-  const c = S.contact, L = cartLines();
-  const out = ['Hola, soy ' + c.nombre + '. Quiero una cotización desde el sitio de El Tallercito:', ''];
-  L.forEach(l => out.push('• ' + l.cant + ' × ' + l.desc + ' (' + l.codigo + ')'));
-  out.push('', 'Me interesa: ' + c.interes, 'Mi WhatsApp: ' + c.tel, '', 'Quedo al pendiente de su cotización, disponibilidad y tiempo de entrega. Gracias.');
-  return out.join('\n');
-}
-function renderCart() {
-  const card = $('#order-card'), L = cartLines();
-  let h = '<div class="row between"><h2 class="h-sec">Tu cotización</h2><span class="sub num">' + cartCount() + ' pieza' + (cartCount() === 1 ? '' : 's') + '</span></div>';
-  if (!S.contact) {
-    h += '<div class="empty" style="padding:22px 6px">' + ico('lock') + '<strong>Cotización bloqueada</strong><span>Llena el formulario corto para empezar a agregar productos.</span></div>';
-    card.innerHTML = h; return;
-  }
-  if (!L.length) {
-    h += '<div class="empty" style="padding:22px 6px">' + ico('carrete') + '<strong>Sin artículos</strong><span>Agrega servicios o productos del catálogo y aquí verás tu lista.</span></div>';
-    card.innerHTML = h; return;
-  }
-  h += '<div class="items">' + L.map(l => '<div class="item"><div class="item-top"><div><b>' + esc(l.desc) + '</b><br><span class="code">' + esc(l.codigo) + '</span></div><button class="icon-btn" type="button" data-rm="' + esc(l.codigo) + '" aria-label="Quitar ' + esc(l.desc) + '">' + ico('trash') + '</button></div><div class="item-bot"><div class="stepper"><button type="button" data-dec="' + esc(l.codigo) + '" aria-label="Menos">' + ico('minus') + '</button><span class="num">' + l.cant + '</span><button type="button" data-inc="' + esc(l.codigo) + '" aria-label="Más"' + (l.cant >= LIMITS.cantidad ? ' disabled' : '') + '>' + ico('plus') + '</button></div></div></div>').join('') + '</div>';
-  h += '<div class="order-actions"><a class="btn wa block" id="send" target="_blank" rel="noopener" href="#"' + (waNumber() ? '' : ' aria-disabled="true"') + '>' + ico('wa') + 'Pedir cotización por WhatsApp</a><button class="btn block" type="button" id="copy">' + ico('copy') + 'Copiar el mensaje</button><button class="link" type="button" id="clear" style="align-self:center">Vaciar pedido</button></div>';
-  h += '<p class="sub" style="margin-top:12px;font-size:13.5px">Al tocar enviar se abre WhatsApp con el mensaje ya escrito. El taller te cotiza de forma personal; el sitio no muestra precios. En todo trabajo se requiere 50% de anticipo en mano de obra.</p><div id="send-msg"></div>';
-  card.innerHTML = h;
-  const a = $('#send'); if (a && waNumber()) a.href = 'https://wa.me/' + waNumber() + '?text=' + encodeURIComponent(buildMessage());
-}
-$('#order-card').addEventListener('click', e => {
-  const t = e.target.closest('button,a'); if (!t) return;
-  const code = t.dataset.rm || t.dataset.inc || t.dataset.dec;
-  if (t.dataset.rm) { delete S.cart[code]; }
-  else if (t.dataset.inc) { const l = S.cart[code]; if (l && l.cant < LIMITS.cantidad) l.cant++; }
-  else if (t.dataset.dec) { const l = S.cart[code]; if (l) { l.cant--; if (l.cant <= 0) delete S.cart[code]; } }
-  else if (t.id === 'clear') { S.cart = {}; }
-  else if (t.id === 'copy') { copyMsg(); return; }
-  else if (t.id === 'send') { sendGuard(e); return; }
-  else return;
-  renderCart(); renderList(); renderSavebar();
-});
-function sendGuard(e) {
-  const m = $('#send-msg');
-  if (!waNumber() || !S.contact || !cartLines().length) { e.preventDefault(); return; }
-  const wait = S.last + LIMITS.cooldownMs - Date.now();
-  if (wait > 0) { e.preventDefault(); m.innerHTML = '<div class="note gold" style="margin-top:12px"><span>Ya enviaste una solicitud hace un momento. Espera ' + Math.ceil(wait / 1000) + ' segundos para enviar otra.</span></div>'; return; }
-  S.last = Date.now(); store.set('ts_ultimo', S.last);
-  m.innerHTML = '<div class="note ok" style="margin-top:12px">' + ico('check') + '<span>Se abrió WhatsApp con tu mensaje. Revisa que se haya enviado; si no, usa Copiar el mensaje.</span></div>';
-}
-async function copyMsg() {
-  const txt = buildMessage();
-  try { await navigator.clipboard.writeText(txt); toast('Mensaje copiado'); }
-  catch (e) { const m = $('#send-msg'); m.innerHTML = '<div class="field" style="margin-top:12px"><label for="raw">Copia este mensaje</label><textarea id="raw" rows="8" readonly></textarea></div>'; const ta = $('#raw'); ta.value = txt; ta.focus(); ta.select(); }
-}
-function renderSavebar() {
-  const n = cartCount();
-  $('#top-cnt').textContent = n; $('#cta-cnt').textContent = n; $('#cta-cnt').hidden = !n;
-  $('#sb-n').textContent = n;
-  const show = n > 0 && S.tab === 'catalogo';
-  $('#savebar').hidden = !show;
-  document.body.classList.toggle('has-sb', show);
-}
-const goOrder = () => { if (S.tab !== 'catalogo') setTab('catalogo'); setTimeout(() => $((S.contact && cartLines().length) ? '#order-card' : '#gate-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); };
-$('#sb-go').onclick = goOrder; $('#top-cart').onclick = goOrder; $('#cta-order').onclick = goOrder;
-
-/* ============ Contacto, mapa y WhatsApp flotante ============ */
-function renderContact() {
-  const tel = S.wa.slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
-  let h = '';
-  if (waNumber()) h += '<a class="btn wa" href="https://wa.me/' + waNumber() + '" target="_blank" rel="noopener">' + ico('wa') + '<span>WhatsApp<small>' + esc(tel) + '</small></span></a>';
-  h += '<a class="btn" href="' + LINKS.messenger + '" target="_blank" rel="noopener">' + ico('chat') + '<span>Messenger<small>m.me/maqts</small></span></a>';
-  h += '<a class="btn" href="' + LINKS.facebook + '" target="_blank" rel="noopener">' + ico('fb') + '<span>Facebook<small>facebook.com/maqts</small></span></a>';
-  h += '<p class="sub">Teléfono: <b class="num">' + esc(tel) + '</b></p>';
-  $('#contact-list').innerHTML = h;
-}
-function renderLoc() {
-  if ($('#lnk-dir')) { $('#lnk-dir').href = LINKS.dir; $('#lnk-maps').href = LINKS.maps; }
-  if (CFG.mapaEmbebido) {
-    const mc = $('#mapcard'); mc.style.padding = '10px'; mc.style.minHeight = '0';
-    mc.innerHTML = '<iframe class="mapframe" title="Mapa de El Tallercito en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + LINKS.embed + '"></iframe><div class="hero-cta" style="padding:6px"><a class="btn red" href="' + LINKS.dir + '" target="_blank" rel="noopener">' + ico('pin') + 'Cómo llegar</a><a class="btn ghost" href="' + LINKS.maps + '" target="_blank" rel="noopener">' + ico('ext') + 'Abrir en Google Maps</a></div>';
-  }
-}
-function renderWa() {
-  const link = waNumber() ? 'https://wa.me/' + waNumber() + '?text=' + encodeURIComponent('Hola, tengo una duda sobre El Tallercito.') : '#';
-  $('#wa-fab').href = link; $('#wa-bub-link').href = link;
-  const closed = store.get('ts_wa_cerrado');
-  $('#wa-bub').hidden = !!closed;
-  $('#wa-close').onclick = () => { $('#wa-bub').hidden = true; store.set('ts_wa_cerrado', 1); };
-}
-
-let tT = 0;
-function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tT); tT = setTimeout(() => { t.hidden = true; }, 2200); }
-
-function renderAll() { renderHome(); $('#cat-status').textContent = statusText(); renderGate(); renderChips(); renderList(); renderCart(); renderSavebar(); }
-
-setTab((location.hash || '#inicio').slice(1), false);
-$('#chev').onclick = () => $('#cats').scrollIntoView({ behavior: 'smooth', block: 'start' });
-renderBrands(); renderContact(); renderLoc(); renderWa(); renderAll();
-loadData().then(renderAll).then(loadInfo);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.status !== 'sinconfig') loadInfo(); loadData().then(() => { renderHome(); renderChips(); renderList(); renderCart(); renderSavebar(); }); });
-</script>
 <script src="style.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

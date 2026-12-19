@@ -1,61 +1,199 @@
-/* style.js — modo claro/oscuro y estilos del sitio de El Tallercito.
-   Solo guarda en este equipo (localStorage) la elección de apariencia; no envía nada a ningún lado. */
-(function () {
-  'use strict';
-  var KEY = 'ts_look';
-  var ESTILOS = [
-    { id: 'fachada', n: 'Fachada', d: 'El azul y el rojo del frente del local.', c: ['#0B2A9A', '#FFFFFF', '#D2232A'] },
-    { id: 'patronaje', n: 'Patronaje', d: 'Papel de patrón con cuadrícula y puntada.', c: ['#16335F', '#E8EEF4', '#B4382F'] },
-    { id: 'bordado', n: 'Bordado', d: 'Lino crudo, hilo carmesí y verde botella.', c: ['#7A1F2B', '#EFE7D8', '#2F5D50'] },
-    { id: 'hierro', n: 'Hierro', d: 'Fundición negra de máquina antigua y dorado.', c: ['#1C1C1B', '#E4E2DC', '#E9C46A'] },
-    { id: 'cinta', n: 'Cinta métrica', d: 'Amarillo de cinta, trazo grueso y sombra dura.', c: ['#F5C518', '#F1F0EA', '#111111'] }
-  ];
-  var root = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-  function leer() { try { var v = JSON.parse(localStorage.getItem(KEY) || '{}'); return { texto: ['clasica','taller'].indexOf(v.texto) >= 0 ? v.texto : 'legible', btn: ['suave','costura'].indexOf(v.btn) >= 0 ? v.btn : 'recto', modo: ['claro', 'oscuro'].indexOf(v.modo) >= 0 ? v.modo : 'auto', skin: ESTILOS.some(function (e) { return e.id === v.skin; }) ? v.skin : 'fachada' }; } catch (e) { return { modo: 'auto', skin: 'fachada', texto: 'legible', btn: 'recto' }; } }
-  function guardar(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) { } }
-  var L = leer();
-  function oscuro() { return L.modo === 'oscuro' || (L.modo === 'auto' && !!(mq && mq.matches)); }
-  function aplicar(animar) {
-    if (animar) { root.classList.add('fade-theme'); clearTimeout(aplicar.t); aplicar.t = setTimeout(function () { root.classList.remove('fade-theme'); }, 450); }
-    root.setAttribute('data-theme', oscuro() ? 'dark' : 'light');
-    if (L.texto === 'legible') root.removeAttribute('data-texto'); else root.setAttribute('data-texto', L.texto);
-    if (L.btn === 'recto') root.removeAttribute('data-btn'); else root.setAttribute('data-btn', L.btn);
-    var ob = document.querySelectorAll('.opt button'); for (var k = 0; k < ob.length; k++) ob[k].setAttribute('aria-pressed', (ob[k].dataset.k === 'texto' ? L.texto : L.btn) === ob[k].dataset.v ? 'true' : 'false');
-    if (L.skin === 'fachada') root.removeAttribute('data-skin'); else root.setAttribute('data-skin', L.skin);
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
-    m.content = (getComputedStyle(root).getPropertyValue('--head') || '#0B2A9A').trim();
-    var sw = document.getElementById('modesw'); if (sw) { sw.setAttribute('aria-checked', oscuro() ? 'true' : 'false'); sw.title = oscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'; }
-    var bs = document.querySelectorAll('.sty'); for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].dataset.s === L.skin ? 'true' : 'false');
-  }
-  aplicar(false);
-  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (L.modo === 'auto') aplicar(true); });
+/* El Tallercito, sitio público.
+   El catálogo se lee de la vista pública "catalogo_publico" (sin costos ni precios).
+   Teléfono, dirección, horario y Facebook se leen de la función "contacto_publico", que se edita desde Ajustes en la app.
+   Los datos del formulario NO se guardan: solo viajan en el mensaje de WhatsApp que envía el cliente.
+   Para cambiar la conexión, define window.TALLERCITO_SITE antes de este script. */
+{
+const CFG = Object.assign({
+  supabaseUrl: 'https://xizbovcpjhfopaoratec.supabase.co',
+  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhpemJvdmNwamhmb3Bhb3JhdGVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIxNjM0NTYsImV4cCI6MjEwNzczOTQ1Nn0.8FjnA2CR9GxlGeOUJaG35fkMosF2kDzTTHDowsTLkP4',
+  whatsapp: '9331584562',
+  respaldo: 'catalogo.json',   // copia del catálogo para cuando la base no responde
+  mapaEmbebido: true
+}, window.TALLERCITO_SITE || {});
 
-  var SUN = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>';
-  var MOON = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
-  var PAL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.6-2-.5-1.2.2-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>';
+const LIM = { lineas: 15, cantidad: 10, esperaMs: 45000, porPagina: 12 };
+const TIPO = { S: 'Servicio', R: 'Refacción', A: 'Accesorio' };
+const SVC = {
+  'ET-001': 'Para cuando la máquina falla o dejó de coser. Se revisa y se repara.',
+  'ET-002': 'Calibración para que la máquina vuelva a coser parejo.',
+  'ET-003': 'Limpieza, lubricación y revisión completa de la máquina.',
+  'ET-004': 'Renovamos el acabado y la pintura de tu máquina para que luzca como nueva.'
+};
+const RESPALDO = [
+  { codigo: 'ET-001', tipo: 'S', desc: 'Reparación', foto: '' },
+  { codigo: 'ET-002', tipo: 'S', desc: 'Ajuste General', foto: '' },
+  { codigo: 'ET-003', tipo: 'S', desc: 'Mantenimiento General', foto: '' },
+  { codigo: 'ET-004', tipo: 'S', desc: 'Pintura General', foto: '' }
+];
+/* Marcas: [nombre, archivo, etiqueta]. Las de distribuidor oficial ocupan doble celda */
+const MARCAS = [['REACH', 'reach', 'Distribuidor oficial'], ['Dinnek', 'dinnek', 'Distribuidor oficial'], ['Brother', 'brother', 'Venta y reparación'], ['Singer', 'singer', 'Venta y reparación']];
+const REPARA = [['Janome', 'janome'], ['Juki', 'juki'], ['Pfaff', 'pfaff'], ['Bernina', 'bernina'], ['Zoje', 'zoje'], ['Yamata', 'yamata'], ['Liberty', 'liberty'], ['Hoseky', 'hoseki'], ['Toyama', 'toyama'], ['Tokina', 'tokina'], ['Yamato', 'yamato']];
 
-  function montar() {
-    var r1 = document.querySelector('.top-util'); if (!r1 || document.getElementById('top-ctl')) return;
-    var w = document.createElement('div'); w.className = 'top-ctl'; w.id = 'top-ctl';
-    w.innerHTML =
-      '<button type="button" class="ctl modesw" id="modesw" role="switch" aria-checked="false" aria-label="Modo oscuro">' + SUN.replace('class="i"', 'class="i sun"') + MOON.replace('class="i"', 'class="i moon"') +
-      '<span class="knob"><span class="k-sun">' + SUN + '</span><span class="k-moon">' + MOON + '</span></span></button>' +
-      '<button type="button" class="ctl" id="stybtn" aria-haspopup="true" aria-expanded="false" aria-controls="stylepop" aria-label="Elegir estilo del sitio" title="Estilo del sitio">' + PAL + '</button>' +
-      '<div class="stylepop" id="stylepop" role="group" aria-label="Estilos del sitio" hidden><h2>Estilo del sitio</h2>' +
-      ESTILOS.map(function (e) { return '<button type="button" class="sty" data-s="' + e.id + '" aria-pressed="false"><span class="sw">' + e.c.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><span><b>' + e.n + '</b><small>' + e.d + '</small></span></button>'; }).join('') + '<p class="stygrp">Letra del texto</p><div class="opt">' +
-      [['legible','Legible'],['clasica','Clásica'],['taller','Taller']].map(function (o) { return '<button type="button" class="o-' + o[0] + '" data-k="texto" data-v="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>'; }).join('') + '</div>' +
-      '<p class="stygrp">Botones</p><div class="opt">' +
-      [['recto','Rectos'],['costura','Con costura'],['suave','Suaves']].map(function (o) { return '<button type="button" data-k="btn" data-v="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>'; }).join('') + '</div></div>';
-    var cart = document.getElementById('top-cart'); r1.appendChild(w);
-    var pop = document.getElementById('stylepop'), btn = document.getElementById('stybtn');
-    function abrir(v) { pop.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v) { var on = pop.querySelector('[aria-pressed="true"]'); if (on) on.focus(); } }
-    document.getElementById('modesw').addEventListener('click', function () { L.modo = oscuro() ? 'claro' : 'oscuro'; guardar(L); aplicar(true); });
-    btn.addEventListener('click', function (e) { e.stopPropagation(); abrir(pop.hidden); });
-    pop.addEventListener('click', function (e) { var o = e.target.closest('.opt button'); if (o) { L[o.dataset.k] = o.dataset.v; guardar(L); aplicar(true); return; } var b = e.target.closest('.sty'); if (!b) return; L.skin = b.dataset.s; guardar(L); aplicar(true); });
-    document.addEventListener('click', function (e) { if (!pop.hidden && !w.contains(e.target)) abrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { abrir(false); btn.focus(); } });
-    aplicar(false);
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const dig = v => String(v || '').replace(/\D/g, '');
+const ses = {
+  get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+};
+const S = { items: [], estado: 'cargando', filtro: 'todo', q: '', ver: 16, cart: ses.get('ts_cart') || {}, wa: dig(CFG.whatsapp) };
+const waNum = () => S.wa.length === 10 ? '52' + S.wa : S.wa;
+const waLink = t => 'https://wa.me/' + waNum() + '?text=' + encodeURIComponent(t);
+
+/* Modo claro y oscuro: se recuerda en este navegador */
+const root = document.documentElement;
+const modoActual = () => root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function pintaModo() { const d = modoActual() === 'dark'; $('#modo').textContent = d ? 'Ver en modo claro' : 'Ver en modo oscuro'; $('meta[name=theme-color]').setAttribute('content', d ? '#0a1229' : '#1f46b3'); }
+root.setAttribute('data-theme', modoActual()); pintaModo();
+$('#modo').addEventListener('click', () => {
+  const d = modoActual() !== 'dark';
+  root.setAttribute('data-theme', d ? 'dark' : 'light');
+  try { const l = JSON.parse(localStorage.getItem('ts_look') || '{}'); l.modo = d ? 'oscuro' : 'claro'; localStorage.setItem('ts_look', JSON.stringify(l)); } catch (e) { }
+  pintaModo();
+});
+
+/* Abierto o cerrado, con la hora de Comalcalco. Solo si el horario es el de siempre (lunes a viernes, 8 a 18) */
+let horarioPropio = false;
+function estado() {
+  const el = $('#estado'); if (horarioPropio) return;
+  let p; try { p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value])); } catch (e) { return; }
+  const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), m = (Number(p.hour) % 24) * 60 + Number(p.minute);
+  const habil = dia >= 1 && dia <= 5, abierto = habil && m >= 480 && m < 1080;
+  let t;
+  if (abierto) t = m >= 1020 ? 'Abierto. Cerramos a las 6:00 pm, en menos de una hora' : 'Abierto. Cerramos a las 6:00 pm';
+  else if (habil && m < 480) t = 'Cerrado. Abrimos hoy a las 8:00 am';
+  else if (dia >= 0 && dia <= 4) t = 'Cerrado. Abrimos mañana a las 8:00 am';
+  else t = 'Cerrado. Abrimos el lunes a las 8:00 am';
+  el.textContent = t; el.classList.toggle('abierto', abierto);
+}
+estado(); setInterval(estado, 60000);
+
+/* Marcas */
+const celda = ([n, f, e], ofi) => '<div class="m-celda' + (ofi ? ' ofi' : '') + '"><small>' + esc(e || '') + '</small><img src="brands/' + f + '.png" alt="' + esc(n) + '" loading="lazy" decoding="async"></div>';
+$('#m-tabla').innerHTML = MARCAS.map((m, i) => celda(m, i < 2)).join('') + REPARA.map(m => celda([m[0], m[1], 'Reparación'])).join('') + '<div class="m-celda mas">Y más marcas, caseras e industriales</div>';
+
+/* Enlaces de WhatsApp con mensaje listo */
+function pintaWa() { document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); }); }
+
+/* Servicios */
+function pintaSvc() {
+  const svcs = S.items.filter(i => i.tipo === 'S'), lista = svcs.length ? svcs : RESPALDO;
+  $('#svc').innerHTML = lista.map(s => { const en = !!S.cart[s.codigo]; return '<li><code>' + esc(s.codigo) + '</code><h3>' + esc(s.desc) + '</h3><p>' + esc(SVC[s.codigo] || 'Escríbenos y te explicamos el alcance del servicio.') + '</p><button type="button" data-add="' + esc(s.codigo) + '" aria-pressed="' + en + '">' + (en ? 'Agregado a tu nota' : 'Agregar a la nota') + '</button></li>'; }).join('');
+}
+
+/* Catálogo */
+const FILTROS = [['todo', 'Todo'], ['R', 'Refacciones'], ['A', 'Accesorios'], ['S', 'Servicios']];
+function pintaFiltros() {
+  const cuenta = k => k === 'todo' ? S.items.length : S.items.filter(i => i.tipo === k).length;
+  $('#filtros').innerHTML = FILTROS.map(([k, n]) => '<button role="tab" type="button" data-f="' + k + '" aria-selected="' + (S.filtro === k) + '">' + n + '<small>' + cuenta(k) + '</small></button>').join('');
+}
+const visibles = () => { const q = norm(S.q); return S.items.filter(i => (S.filtro === 'todo' || i.tipo === S.filtro) && (!q || norm(i.desc + ' ' + i.codigo).includes(q))); };
+function pintaCatalogo() {
+  const est = { cargando: 'Cargando catálogo', ok: '', respaldo: 'Mostrando la última copia guardada del catálogo. Si no encuentras algo, pregúntanos por WhatsApp.', error: 'No se pudo cargar el catálogo. Puedes cotizar los servicios o escribirnos por WhatsApp.' };
+  $('#cat-estado').textContent = est[S.estado]; $('#cat-estado').hidden = !est[S.estado];
+  const v = visibles();
+  if (!v.length) { $('#arts').innerHTML = '<li class="cat-vacio">Sin resultados' + (S.q ? ' para “' + esc(S.q) + '”' : '') + '. Escríbenos por WhatsApp y lo buscamos por ti.</li>'; return; }
+  $('#arts').innerHTML = v.slice(0, S.ver).map(i => {
+    const en = !!S.cart[i.codigo];
+    const foto = /^data:image\/|^https:\/\//.test(i.foto) ? '<div class="art-foto"><img src="' + esc(i.foto) + '" alt="" loading="lazy" decoding="async"></div>' : '<div class="art-foto sin">' + esc(i.codigo) + '</div>';
+    return '<li class="art">' + foto + '<div><span class="art-n">' + esc(i.desc) + '</span><span class="art-m">' + TIPO[i.tipo] + ', ' + esc(i.codigo) + '</span></div><button type="button" data-add="' + esc(i.codigo) + '" aria-pressed="' + en + '" aria-label="' + (en ? 'Quitar ' : 'Agregar ') + esc(i.desc) + (en ? ' de la nota' : ' a la nota') + '">' + (en ? 'Sí' : '+') + '</button></li>';
+  }).join('') + (v.length > S.ver ? '<li><button class="cat-mas" type="button" id="ver-mas">Mostrar ' + (v.length - S.ver) + ' más</button></li>' : '');
+}
+$('#filtros').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; S.filtro = b.dataset.f; S.ver = 16; pintaFiltros(); pintaCatalogo(); });
+$('#q').addEventListener('input', e => { S.q = e.target.value.trim(); S.ver = 16; pintaCatalogo(); });
+$('#arts').addEventListener('click', e => { if (e.target.id === 'ver-mas') { S.ver += 16; pintaCatalogo(); } });
+
+/* Nota de cotización */
+const nLineas = () => Object.keys(S.cart).length;
+const guardar = () => ses.set('ts_cart', S.cart);
+const busca = c => S.items.find(i => i.codigo === c) || RESPALDO.find(i => i.codigo === c) || { codigo: c, desc: c };
+function alterna(cod) {
+  const err = $('#f-error');
+  if (S.cart[cod]) delete S.cart[cod];
+  else { if (nLineas() >= LIM.lineas) { err.textContent = 'La nota admite ' + LIM.lineas + ' artículos. Envíala y arma otra si necesitas más.'; return; } S.cart[cod] = 1; }
+  err.textContent = ''; guardar(); todo();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) alterna(b.dataset.add); });
+function pintaNota() {
+  const n = nLineas();
+  $('#barra').hidden = n === 0; $('#barra-n').textContent = n; document.body.classList.toggle('con-nota', n > 0);
+  $('#nota-filas').innerHTML = n ? Object.keys(S.cart).map(c => { const q = S.cart[c]; return '<tr><td><span class="cant"><button type="button" data-q="' + esc(c) + '" data-d="-1" aria-label="Uno menos"' + (q <= 1 ? ' disabled' : '') + '>−</button><span>' + q + '</span><button type="button" data-q="' + esc(c) + '" data-d="1" aria-label="Uno más"' + (q >= LIM.cantidad ? ' disabled' : '') + '>+</button></span></td><td>' + esc(busca(c).desc) + '<code>' + esc(c) + '</code></td><td><button class="quitar" type="button" data-add="' + esc(c) + '" aria-label="Quitar de la nota">×</button></td></tr>'; }).join('') : '<tr class="nota-vacia"><td colspan="3">Todavía no agregas nada. Usa el botón + de cada artículo.</td></tr>';
+}
+$('#nota-filas').addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  const c = b.dataset.q; S.cart[c] = Math.max(1, Math.min(LIM.cantidad, (S.cart[c] || 1) + Number(b.dataset.d)));
+  guardar(); todo();
+});
+function todo() { pintaSvc(); pintaCatalogo(); pintaNota(); reiniciaEnvio(); }
+const abrirNota = () => { $('#nota').classList.add('abierta'); $('#nota-x').focus(); };
+const cerrarNota = () => { $('#nota').classList.remove('abierta'); $('#barra').focus(); };
+$('#barra').addEventListener('click', abrirNota);
+$('#nota-x').addEventListener('click', cerrarNota);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#nota').classList.contains('abierta')) cerrarNota(); });
+
+/* Mensaje de WhatsApp: se arma en el navegador y lo envía el cliente */
+function reiniciaEnvio() { $('#enviar').hidden = true; $('#form [type=submit]').hidden = false; }
+$('#form').addEventListener('input', reiniciaEnvio);
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nom = $('#f-nombre').value.trim(), tel = dig($('#f-tel').value), maq = $('#f-nota').value.trim(), err = $('#f-error');
+  if (!nLineas()) { err.textContent = 'Agrega al menos un servicio o artículo a la nota.'; return; }
+  if (nom.length < 2) { err.textContent = 'Escribe tu nombre.'; $('#f-nombre').focus(); return; }
+  if (tel.length < 10) { err.textContent = 'Escribe tu WhatsApp a 10 dígitos.'; $('#f-tel').focus(); return; }
+  const falta = LIM.esperaMs - (Date.now() - (ses.get('ts_ultimo') || 0));
+  if (falta > 0) { err.textContent = 'Espera ' + Math.ceil(falta / 1000) + ' segundos para preparar otro mensaje.'; return; }
+  err.textContent = '';
+  const lineas = Object.keys(S.cart).map(c => '- ' + S.cart[c] + ' x ' + busca(c).desc + ' (' + c + ')');
+  const txt = 'Hola, soy ' + nom + '. Quiero cotizar:\n' + lineas.join('\n') + (maq ? '\n\nMi máquina: ' + maq : '') + '\n\nMi WhatsApp: ' + tel.slice(-10);
+  ses.set('ts_ultimo', Date.now());
+  const a = $('#enviar'); a.href = waLink(txt); a.hidden = false; $('#form [type=submit]').hidden = true; a.focus();
+});
+$('#enviar').addEventListener('click', () => { setTimeout(() => { S.cart = {}; guardar(); $('#form').reset(); todo(); $('#nota').classList.remove('abierta'); }, 400); });
+
+/* Datos de contacto editables desde la app */
+function aplicaContacto(i) {
+  if (!i) return;
+  const tel = dig(i.telefono); if (tel.length >= 10) S.wa = tel.slice(-10);
+  const q = (c, fn) => document.querySelectorAll('[data-c="' + c + '"]').forEach(fn);
+  q('tel', e => { e.textContent = S.wa.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3'); });
+  const hor = String(i.horario || '').trim(), dir = String(i.direccion || '').trim(), fb = String(i.facebook || '').trim();
+  if (hor && !/^lunes a viernes,? de 8:00 am a 6:00 pm$/i.test(hor)) { horarioPropio = true; $('#estado').textContent = hor; $('#estado').classList.remove('abierto'); q('horario', e => { e.textContent = hor; }); }
+  if (dir) { q('dir', e => { e.textContent = dir; }); $('#l-dir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('EL TALLERCITO, ' + dir); }
+  if (/^https:\/\/(www\.|m\.)?facebook\.com\/[\w.\-]+\/?$/i.test(fb)) { q('fb', e => { e.href = fb; }); q('msg', e => { e.href = 'https://m.me/' + fb.replace(/\/$/, '').split('/').pop(); }); }
+  pintaWa(); mapa(dir);
+}
+function mapa(dir) {
+  if (!CFG.mapaEmbebido || /claude|anthropic/.test(location.hostname)) return;
+  const d = dir || $('[data-c="dir"]').textContent;
+  $('#mapa').innerHTML = '<iframe title="Mapa de El Tallercito" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent('EL TALLERCITO, ' + d) + '&output=embed"></iframe>';
+}
+
+/* Carga */
+const H = { apikey: CFG.anonKey, Authorization: 'Bearer ' + CFG.anonKey };
+const base = CFG.supabaseUrl.replace(/\/+$/, '');
+const ORDEN = { R: 0, A: 1, S: 2 };
+const conv = rows => (rows || []).filter(r => TIPO[r.tipo]).sort((a, b) => ORDEN[a.tipo] - ORDEN[b.tipo] || String(a.codigo).localeCompare(b.codigo)).map(r => ({ codigo: r.codigo, tipo: r.tipo, desc: r.descripcion, foto: r.foto || '' }));
+async function carga() {
+  try {
+    const r = await fetch(base + '/rest/v1/catalogo_publico?select=codigo,tipo,descripcion,foto&order=codigo.asc&limit=1000', { headers: H });
+    if (!r.ok) throw 0;
+    S.items = conv(await r.json()); S.estado = 'ok';
+  } catch (e) {
+    try { const r = await fetch(CFG.respaldo); if (!r.ok) throw 0; S.items = conv(await r.json()); S.estado = 'respaldo'; }
+    catch (e2) { S.items = RESPALDO.slice(); S.estado = 'error'; }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
-})();
+  Object.keys(S.cart).forEach(c => { if (!S.items.some(i => i.codigo === c)) delete S.cart[c]; });
+  pintaFiltros(); todo();
+}
+async function contacto() {
+  try {
+    const r = await fetch(base + '/rest/v1/rpc/contacto_publico', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: '{}' });
+    if (r.ok) aplicaContacto(await r.json());
+    else mapa();
+  } catch (e) { mapa(); }
+}
+
+pintaWa(); pintaFiltros(); todo(); carga(); contacto();
+}
