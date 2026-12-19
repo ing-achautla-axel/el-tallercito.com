@@ -66,7 +66,7 @@ function estado() {
   else if (habil && m < 480) t = 'Cerrado. Abrimos hoy a las 8:00 am';
   else if (dia >= 0 && dia <= 4) t = 'Cerrado. Abrimos mañana a las 8:00 am';
   else t = 'Cerrado. Abrimos el lunes a las 8:00 am';
-  el.textContent = t; el.classList.toggle('abierto', abierto);
+  el.textContent = t; el.classList.toggle('abierto', abierto); el.classList.toggle('cerrado', !abierto);
 }
 estado(); setInterval(estado, 60000);
 
@@ -91,7 +91,15 @@ function pintaFiltros() {
   $('#filtros').innerHTML = FILTROS.map(([k, n]) => '<button role="tab" type="button" data-f="' + k + '" aria-selected="' + (S.filtro === k) + '">' + n + '<small>' + cuenta(k) + '</small></button>').join('');
 }
 const visibles = () => { const q = norm(S.q); return S.items.filter(i => (S.filtro === 'todo' || i.tipo === S.filtro) && (!q || norm(i.desc + ' ' + i.codigo).includes(q))); };
+const CATS = [['S', 'Servicio técnico', 'Reparación, ajuste, mantenimiento y pintura.', 'img/mostrador.webp'], ['R', 'Refacciones originales', 'Bobinas, placas, bandas, motores y más.'], ['A', 'Accesorios e hilos', 'Agujas, hilos, herramientas y máquinas.']];
+function pintaCats() {
+  const foto = t => { const i = S.items.find(x => x.tipo === t && /^data:image\/|^https:\/\//.test(x.foto)); return i ? i.foto : ''; };
+  $('#cats').innerHTML = CATS.map(([t, n, d, img]) => { const f = img || foto(t), c = S.items.filter(i => i.tipo === t).length;
+    return '<button class="cat-entrada' + (S.filtro === t ? ' activa' : '') + '" type="button" data-cat="' + t + '">' + (f ? '<span class="ce-foto' + (img ? ' llena' : '') + '"><img src="' + esc(f) + '" alt="" loading="lazy"></span>' : '<span class="ce-foto"></span>') + '<span class="ce-t">' + n + (c ? ' <small>' + c + '</small>' : '') + '</span><span class="ce-d">' + d + '</span></button>'; }).join('');
+}
+$('#cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; S.filtro = b.dataset.cat; S.ver = 16; pintaFiltros(); pintaCatalogo(); avisa('filtro'); $('#filtros').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 function pintaCatalogo() {
+  pintaCats();
   const est = { cargando: 'Cargando catálogo', ok: '', respaldo: 'Mostrando la última copia guardada del catálogo. Si no encuentras algo, pregúntanos por WhatsApp.', error: 'No se pudo cargar el catálogo. Puedes cotizar los servicios o escribirnos por WhatsApp.' };
   $('#cat-estado').textContent = est[S.estado]; $('#cat-estado').hidden = !est[S.estado];
   const v = visibles();
@@ -126,7 +134,7 @@ function alterna(cod) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) alterna(b.dataset.add); });
 function pintaNota() {
   const n = nLineas();
-  $('#barra').hidden = n === 0; $('#barra-n').textContent = n; document.body.classList.toggle('con-nota', n > 0);
+  $('#barra-nota').hidden = n === 0; $('#barra-n').textContent = n;
   $('#nota-filas').innerHTML = n ? Object.keys(S.cart).map(c => { const q = S.cart[c]; return '<tr><td><span class="cant"><button type="button" data-q="' + esc(c) + '" data-d="-1" aria-label="Uno menos"' + (q <= 1 ? ' disabled' : '') + '>−</button><span>' + q + '</span><button type="button" data-q="' + esc(c) + '" data-d="1" aria-label="Uno más"' + (q >= LIM.cantidad ? ' disabled' : '') + '>+</button></span></td><td>' + esc(busca(c).desc) + '<code>' + esc(c) + '</code></td><td><button class="quitar" type="button" data-add="' + esc(c) + '" aria-label="Quitar de la nota">×</button></td></tr>'; }).join('') : '<tr class="nota-vacia"><td colspan="3">Todavía no agregas nada. Usa el botón + de cada artículo.</td></tr>';
 }
 $('#nota-filas').addEventListener('click', e => {
@@ -136,8 +144,8 @@ $('#nota-filas').addEventListener('click', e => {
 });
 function todo() { pintaSvc(); pintaCatalogo(); pintaNota(); reiniciaEnvio(); }
 const abrirNota = () => { $('#nota').classList.add('abierta'); $('#nota-x').focus(); };
-const cerrarNota = () => { $('#nota').classList.remove('abierta'); $('#barra').focus(); };
-$('#barra').addEventListener('click', abrirNota);
+const cerrarNota = () => { $('#nota').classList.remove('abierta'); $('#barra-nota').focus(); };
+$('#barra-nota').addEventListener('click', abrirNota);
 $('#nota-x').addEventListener('click', cerrarNota);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#nota').classList.contains('abierta')) cerrarNota(); });
 

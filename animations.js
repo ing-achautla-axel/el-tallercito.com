@@ -14,7 +14,7 @@ if (pista) {
   pista.innerHTML = tira + tira;
   const ritmo = () => {
     const mitad = pista.scrollWidth / 2;
-    if (mitad > 0) pista.style.setProperty('--duracion', Math.round(mitad / 42) + 's'); // unos 42 px por segundo
+    if (mitad > 0) pista.style.setProperty('--duracion', Math.round(mitad / 60) + 's'); // unos 60 px por segundo
   };
   addEventListener('load', ritmo);
   addEventListener('resize', ritmo);

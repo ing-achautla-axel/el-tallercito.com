@@ -187,15 +187,12 @@ figcaption{font-size:13px;font-variation-settings:var(--angosta);color:var(--sua
 .f-nota{font-size:12px;color:var(--suave);margin:0}
 .nota .btn{background:var(--azul);color:#fff}
 .nota .btn:hover{background:var(--azul-2)}
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:35;display:none;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 20px calc(env(safe-area-inset-bottom));border:0;background:var(--tinta);color:var(--fondo);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
-.barra b{background:var(--amarillo);color:#000;min-width:32px;height:32px;display:grid;place-items:center;border-radius:2px;padding:0 6px}
 @media (max-width:980px){
   .cat{grid-template-columns:minmax(0,1fr)}
-  .barra{display:flex}
   .nota{position:fixed;inset:auto 0 0 0;top:auto;z-index:40;max-height:88vh;overflow-y:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--fina),0 -30px 60px rgba(0,0,0,.25);display:none}
   .nota.abierta{display:block}
   .nota-x{display:block}
-  body.con-nota{padding-bottom:58px}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 }
 
 /* Ubicación */
@@ -293,3 +290,46 @@ figcaption{font-size:13px;font-variation-settings:var(--angosta);color:var(--sua
 @keyframes marca{from{opacity:.45}}
 @keyframes refresca{from{opacity:0;transform:translateY(4px)}}
 @keyframes visor{from{opacity:0;transform:scale(.96)}}
+
+/* Línea de datos arriba */
+.datos-top{background:var(--azul-2);color:#fff;font-size:14px}
+.datos-top-in{max-width:1240px;margin:0 auto;padding:7px clamp(18px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+.datos-top-in>*{padding:0 16px;border-left:1px solid rgba(255,255,255,.3);line-height:1.4}
+.datos-top-in>*:first-child{padding-left:0;border-left:0}
+.datos-top a{text-decoration:none;font-weight:600}
+.datos-top a:hover{text-decoration:underline}
+#estado{font-weight:600}
+#estado.abierto::before,#estado.cerrado::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--amarillo)}
+#estado.cerrado::before{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.datos-top-in>a{margin-left:auto}
+@media (max-width:900px){.dt-hor{display:none}}
+@media (max-width:640px){.dt-dir{display:none}.datos-top-in>a{display:none}}
+
+/* Razones bajo el texto de la portada */
+.razones{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.55)}
+.razones li{padding:14px 14px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.82)}
+.razones li+li{padding-left:14px;border-left:1px solid rgba(255,255,255,.3)}
+.razones b{display:block;color:#fff;font-size:16px;font-weight:700;margin-bottom:3px}
+@media (max-width:1100px) and (min-width:861px){.razones{grid-template-columns:repeat(2,minmax(0,1fr))}.razones li:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:520px){.razones{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.razones li:nth-child(3){border-left:0;padding-left:0}}
+
+/* Entradas al catálogo */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:clamp(28px,4vw,44px)}
+.cat-entrada{display:grid;grid-template-rows:auto auto 1fr;text-align:left;background:var(--fondo);border:1px solid var(--fina);border-radius:2px;padding:0 0 16px;font:inherit;color:var(--tinta);cursor:pointer;overflow:hidden}
+.ce-foto{display:grid;place-items:center;aspect-ratio:16/9;background:#fff;overflow:hidden;margin-bottom:14px}
+.ce-foto img{width:100%;height:100%;object-fit:contain}
+.ce-foto.llena img{object-fit:cover}
+.ce-t{padding:0 16px;font-size:20px;font-weight:850;font-variation-settings:var(--ancho);letter-spacing:-.01em;line-height:1.1}
+.ce-t small{font-size:13px;font-weight:500;font-variation-settings:var(--angosta);color:var(--suave);margin-left:4px;letter-spacing:0}
+.ce-d{padding:6px 16px 0;font-size:15px;color:var(--suave);line-height:1.45}
+.cat-entrada:hover .ce-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.cat-entrada.activa{border-color:var(--tinta);box-shadow:inset 0 -4px 0 var(--azul)}
+@media (prefers-reduced-motion:no-preference){.ce-foto img{transition:transform .25s ease-out}.cat-entrada:hover .ce-foto img{transform:scale(1.03)}.cat-entrada:active{transform:scale(.985)}}
+@media (max-width:760px){.cats{grid-template-columns:minmax(0,1fr);gap:10px}.cat-entrada{grid-template-columns:110px minmax(0,1fr);grid-template-rows:auto 1fr;padding:0;column-gap:14px}.ce-foto{grid-row:1/3;aspect-ratio:1;margin:0}.ce-t{padding:14px 12px 0 0;font-size:18px}.ce-d{padding:4px 12px 12px 0;font-size:14px}}
+
+/* Barra fija en celular: WhatsApp siempre, nota cuando hay algo */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:35;display:none;background:var(--tinta);padding-bottom:env(safe-area-inset-bottom)}
+.barra>*{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:none;color:var(--fondo);font:inherit;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.barra-wa{background:var(--azul)!important;color:#fff!important}
+.barra-nota b{background:var(--amarillo);color:#000;min-width:30px;height:30px;display:grid;place-items:center;border-radius:2px;padding:0 6px}
+@media (max-width:980px){.barra{display:flex}}
