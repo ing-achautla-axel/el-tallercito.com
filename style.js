@@ -28,7 +28,7 @@ const RESPALDO = [
 ];
 /* Marcas: [nombre, archivo, etiqueta]. Las de distribuidor oficial ocupan doble celda */
 const MARCAS = [['REACH', 'reach', 'Distribuidor oficial'], ['Dinnek', 'dinnek', 'Distribuidor oficial'], ['Brother', 'brother', 'Venta y reparación'], ['Singer', 'singer', 'Venta y reparación']];
-const REPARA = [['Janome', 'janome'], ['Juki', 'juki'], ['Pfaff', 'pfaff'], ['Bernina', 'bernina'], ['Zoje', 'zoje'], ['Yamata', 'yamata'], ['Liberty', 'liberty'], ['Hoseky', 'hoseki'], ['Toyama', 'toyama'], ['Tokina', 'tokina'], ['Yamato', 'yamato']];
+const REPARA = [['Janome', 'janome'], ['Juki', 'juki'], ['Pfaff', 'pfaff'], ['Bernina', 'bernina'], ['Zoje', 'zoje'], ['Yamata', 'yamata'], ['Liberty', 'liberty'], ['Hoseki', 'hoseki'], ['Toyama', 'toyama'], ['Tokina', 'tokina'], ['Yamato', 'yamato']];
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -71,7 +71,8 @@ function estado() {
 estado(); setInterval(estado, 60000);
 
 /* Marcas */
-const celda = ([n, f, e], ofi) => '<div class="m-celda' + (ofi ? ' ofi' : '') + '"><img src="brands/' + f + '.png" alt="' + esc(n) + '" loading="lazy" decoding="async"></div>';
+const DIM = {"bernina": [360, 89], "brother": [360, 112], "dinnek": [264, 160], "hoseki": [360, 128], "janome": [360, 160], "juki": [360, 100], "liberty": [360, 101], "pfaff": [360, 128], "reach": [360, 121], "singer": [360, 111], "tokina": [360, 112], "toyama": [360, 103], "yamata": [360, 95], "yamato": [360, 103], "zoje": [347, 160]};
+const celda = ([n, f, e], ofi) => '<div class="m-celda' + (ofi ? ' ofi' : '') + '"><img src="brands-web/' + f + '.webp" width="' + DIM[f][0] + '" height="' + DIM[f][1] + '" alt="' + esc(n) + '" loading="lazy" decoding="async"></div>';
 const grupo = (t, lista, ofi, extra) => '<div class="m-grupo"><h3>' + t + '</h3><div class="m-fila' + (ofi ? ' ofi' : '') + '">' + lista.map(m => celda([m[0], m[1], ''], ofi)).join('') + (extra || '') + '</div></div>';
 $('#m-tabla').innerHTML = grupo('Distribuidor oficial', MARCAS.slice(0, 2), true) + grupo('Venta y reparación', MARCAS.slice(2), false) + grupo('Reparación', REPARA, false, '<div class="m-celda mas">Y más marcas, caseras e industriales</div>');
 
@@ -95,7 +96,7 @@ const CATS = [['S', 'Servicio técnico', 'Reparación, ajuste, mantenimiento y p
 function pintaCats() {
   const foto = t => { const i = S.items.find(x => x.tipo === t && /^data:image\/|^https:\/\//.test(x.foto)); return i ? i.foto : ''; };
   $('#cats').innerHTML = CATS.map(([t, n, d, img]) => { const f = img || foto(t), c = S.items.filter(i => i.tipo === t).length;
-    return '<button class="cat-entrada' + (S.filtro === t ? ' activa' : '') + '" type="button" data-cat="' + t + '">' + (f ? '<span class="ce-foto' + (img ? ' llena' : '') + '"><img src="' + esc(f) + '" alt="" loading="lazy"></span>' : '<span class="ce-foto"></span>') + '<span class="ce-t">' + n + (c ? ' <small>' + c + '</small>' : '') + '</span><span class="ce-d">' + d + '</span></button>'; }).join('');
+    return '<button class="cat-entrada' + (S.filtro === t ? ' activa' : '') + '" type="button" data-cat="' + t + '">' + (f ? '<span class="ce-foto' + (img ? ' llena' : '') + '"><img src="' + esc(f) + '" width="400" height="225" alt="" loading="lazy" decoding="async"></span>' : '<span class="ce-foto"></span>') + '<span class="ce-t">' + n + (c ? ' <small>' + c + '</small>' : '') + '</span><span class="ce-d">' + d + '</span></button>'; }).join('');
 }
 $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; S.filtro = b.dataset.cat; S.ver = 16; pintaFiltros(); pintaCatalogo(); avisa('filtro'); $('#filtros').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 function pintaCatalogo() {
@@ -106,7 +107,7 @@ function pintaCatalogo() {
   if (!v.length) { $('#arts').innerHTML = '<li class="cat-vacio">Sin resultados' + (S.q ? ' para “' + esc(S.q) + '”' : '') + '. Escríbenos por WhatsApp y lo buscamos por ti.</li>'; return; }
   $('#arts').innerHTML = v.slice(0, S.ver).map(i => {
     const en = !!S.cart[i.codigo];
-    const foto = /^data:image\/|^https:\/\//.test(i.foto) ? '<div class="art-foto"><img src="' + esc(i.foto) + '" alt="" loading="lazy" decoding="async"></div>' : '<div class="art-foto sin">' + esc(i.codigo) + '</div>';
+    const foto = /^data:image\/|^https:\/\//.test(i.foto) ? '<div class="art-foto"><img src="' + esc(i.foto) + '" width="76" height="76" alt="" loading="lazy" decoding="async"></div>' : '<div class="art-foto sin">' + esc(i.codigo) + '</div>';
     return '<li class="art">' + foto + '<div><span class="art-n">' + esc(i.desc) + '</span><span class="art-m">' + TIPO[i.tipo] + ', ' + esc(i.codigo) + '</span></div><button type="button" data-add="' + esc(i.codigo) + '" aria-pressed="' + en + '" aria-label="' + (en ? 'Quitar ' : 'Agregar ') + esc(i.desc) + (en ? ' de la nota' : ' a la nota') + '">' + (en ? 'Sí' : '+') + '</button></li>';
   }).join('') + (v.length > S.ver ? '<li><button class="cat-mas" type="button" id="ver-mas">Mostrar ' + (v.length - S.ver) + ' más</button></li>' : '');
 }

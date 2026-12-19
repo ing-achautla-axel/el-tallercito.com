@@ -16,6 +16,7 @@
   --ancho:"wdth" 125;--normal:"wdth" 100;--angosta:"wdth" 75;
   font-family:Archivo,'Helvetica Neue',Arial,sans-serif;
 }
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -111,7 +112,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .hist-txt h2{margin-bottom:26px}
 .hist-entrada{font-size:clamp(20px,1.9vw,24px);line-height:1.38;font-weight:500}
 .hist-txt p:not(.hist-entrada){max-width:58ch}
-.firma{font-style:italic;color:var(--suave);margin-top:28px}
+.firma{color:var(--suave);margin-top:28px}
 figure{margin:0}
 figcaption{font-size:13px;font-variation-settings:var(--angosta);color:var(--suave);padding-top:8px}
 .hist-f1{grid-column:8/13;grid-row:1}

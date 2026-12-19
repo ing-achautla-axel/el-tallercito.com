@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Tallercito</title>
-<meta name="claude:search" content="Sitio web de El Tallercito, centro de servicio técnico de máquinas de coser en Comalcalco, Tabasco. Muestra servicios, historia, marcas, un catálogo para armar una cotización y enviarla por WhatsApp, y horario con aviso de abierto o cerrado. Diseño de rótulo azul con letra ancha, reglas finas tipo catálogo impreso y nota de remisión.">
+<meta name="claude:search" content="Sitio web de El Tallercito, centro de servicio técnico de máquinas de coser en Comalcalco, Tabasco. Muestra estado abierto o cerrado, servicios con presupuesto gratis, historia, marcas con desfile de logotipos, catálogo de refacciones originales para armar una nota de cotización y enviarla por WhatsApp, y ubicación. Diseño de rótulo azul con letra ancha y reglas finas.">
 <meta name="description" content="Centro de servicio técnico especializado en máquinas de coser y refacciones en general. Más de 35 años en Comalcalco, Tabasco.">
 <meta name="theme-color" content="#1f46b3">
 <link rel="icon" href="logo-tallercito.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/fachada.webp" as="image" fetchpriority="high">
 <script>try{var l=JSON.parse(localStorage.getItem('ts_look')||'{}');if(l.modo==='oscuro')document.documentElement.setAttribute('data-theme','dark');if(l.modo==='claro')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "El Tallercito", "description": "Centro de servicio técnico especializado en máquinas de coser caseras e industriales, y venta de refacciones originales y accesorios.", "image": "img/fachada.webp", "telephone": "+52 933 158 4562", "address": {"@type": "PostalAddress", "streetAddress": "Reforma 673, Vicente Guerrero", "addressLocality": "Comalcalco", "addressRegion": "Tabasco", "postalCode": "86350", "addressCountry": "MX"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}], "sameAs": ["https://www.facebook.com/maqts"], "priceRange": "$$"}</script>
 </head>
 <body>
 
@@ -22,14 +22,14 @@
 
 <a class="skip" href="#catalogo">Ir al catálogo</a>
 
-<div class="datos-top">
+<aside class="datos-top" aria-label="Estado y contacto del taller">
   <div class="datos-top-in">
     <span id="estado">Lunes a viernes, de 8:00 am a 6:00 pm</span>
     <span class="dt-dir" data-c="dir">Reforma 673, Vicente Guerrero, Comalcalco</span>
     <span class="dt-hor">Lunes a viernes, 8:00 am a 6:00 pm</span>
     <a data-wa="Hola, tengo una pregunta." href="https://wa.me/529331584562" target="_blank" rel="noopener">WhatsApp <span data-c="tel">933 158 4562</span></a>
   </div>
-</div>
+</aside>
 
 <header class="cab">
   <div class="cab-in">
@@ -44,9 +44,9 @@
   </div>
 </header>
 
-<div class="desfile" id="desfile" aria-label="Marcas con las que trabajamos: REACH, Dinnek, Brother, Singer, Janome, Juki, Pfaff, Bernina, Zoje, Yamata, Liberty, Hoseky, Toyama, Tokina y Yamato">
+<section class="desfile" id="desfile" aria-label="Marcas con las que trabajamos: REACH, Dinnek, Brother, Singer, Janome, Juki, Pfaff, Bernina, Zoje, Yamata, Liberty, Hoseki, Toyama, Tokina y Yamato">
   <div class="desfile-pista" id="desfile-pista" aria-hidden="true"></div>
-</div>
+</section>
 
 <main id="inicio">
 
@@ -65,7 +65,7 @@
       <li><b>Más de 35 años</b>En Comalcalco, Tabasco.</li>
     </ul>
   </div>
-  <img class="portada-foto" src="img/fachada.webp" alt="Fachada de El Tallercito en Comalcalco" width="760" height="792">
+  <img class="portada-foto" fetchpriority="high" src="img/fachada.webp" alt="Fachada de El Tallercito en Comalcalco" width="760" height="792">
 </section>
 
 <p class="rotulo" aria-label="Reparamos Singer, Brother, Yamata, Liberty, Hoseky, Toyama, Janome y Tokina"><span>Singer.</span> <span>Brother.</span> <span>Yamata.</span> <span>Liberty.</span> <span>Hoseky.</span> <span>Toyama.</span> <span>Janome.</span> <span>Tokina.</span></p>
@@ -184,10 +184,10 @@
   </div>
 </footer>
 
-<div class="barra" id="barra">
+<nav class="barra" id="barra" aria-label="Acciones rápidas">
   <a class="barra-wa" data-wa="Hola, quiero un presupuesto gratis." href="https://wa.me/529331584562" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
   <button class="barra-nota" id="barra-nota" type="button" hidden>Ver nota <b id="barra-n">0</b></button>
-</div>
+</nav>
 
 <dialog class="visor" id="visor" aria-label="Fotos del taller">
   <figure class="visor-f"><img id="visor-img" alt=""><figcaption id="visor-txt"></figcaption></figure>

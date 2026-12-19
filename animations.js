@@ -7,10 +7,11 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const reinicia = (el, clase) => { if (!el) return; el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); };
 
 /* 1. Desfile de logotipos. Velocidad constante sin importar el ancho de pantalla */
-const LOGOS = [['REACH', 'reach'], ['Dinnek', 'dinnek'], ['Brother', 'brother'], ['Singer', 'singer'], ['Janome', 'janome'], ['Juki', 'juki'], ['Pfaff', 'pfaff'], ['Bernina', 'bernina'], ['Zoje', 'zoje'], ['Yamata', 'yamata'], ['Liberty', 'liberty'], ['Hoseky', 'hoseki'], ['Toyama', 'toyama'], ['Tokina', 'tokina'], ['Yamato', 'yamato']];
+const LOGOS = [['REACH', 'reach'], ['Dinnek', 'dinnek'], ['Brother', 'brother'], ['Singer', 'singer'], ['Janome', 'janome'], ['Juki', 'juki'], ['Pfaff', 'pfaff'], ['Bernina', 'bernina'], ['Zoje', 'zoje'], ['Yamata', 'yamata'], ['Liberty', 'liberty'], ['Hoseki', 'hoseki'], ['Toyama', 'toyama'], ['Tokina', 'tokina'], ['Yamato', 'yamato']];
+const D = {"bernina": [360, 89], "brother": [360, 112], "dinnek": [264, 160], "hoseki": [360, 128], "janome": [360, 160], "juki": [360, 100], "liberty": [360, 101], "pfaff": [360, 128], "reach": [360, 121], "singer": [360, 111], "tokina": [360, 112], "toyama": [360, 103], "yamata": [360, 95], "yamato": [360, 103], "zoje": [347, 160]};
 const pista = $('#desfile-pista');
 if (pista) {
-  const tira = LOGOS.map(([n, f]) => '<span class="desfile-logo"><img src="brands/' + f + '.png" alt="' + n + '" decoding="async"></span>').join('');
+  const tira = LOGOS.map(([n, f]) => '<span class="desfile-logo"><img src="brands-web/' + f + '.webp" width="' + Math.round(D[f][0] * 28 / D[f][1]) + '" height="28" alt="' + n + '" decoding="async"></span>').join('');
   pista.innerHTML = tira + tira;
   const ritmo = () => {
     const mitad = pista.scrollWidth / 2;
