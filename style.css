@@ -232,7 +232,7 @@ figcaption{font-size:13px;font-variation-settings:var(--angosta);color:var(--sua
 .desfile-logo{flex:none;display:grid;place-items:center;height:64px;padding:0 34px}
 .desfile-logo img{max-height:28px;max-width:116px;width:auto;object-fit:contain}
 @media (prefers-reduced-motion:no-preference){
-  .desfile-pista{animation:desfile var(--duracion,90s) linear infinite}
+  .desfile-pista{animation:desfile var(--duracion,60s) linear infinite}
   .desfile:hover .desfile-pista,.desfile:focus-within .desfile-pista{animation-play-state:paused}
 }
 @keyframes desfile{to{transform:translateX(-50%)}}
