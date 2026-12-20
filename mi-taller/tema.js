@@ -1,0 +1,1 @@
+try{var l=JSON.parse(localStorage.getItem('ts_look')||'{}');if(l.modo==='oscuro')document.documentElement.setAttribute('data-theme','dark');if(l.modo==='claro')document.documentElement.setAttribute('data-theme','light')}catch(e){}

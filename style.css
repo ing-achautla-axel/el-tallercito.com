@@ -334,3 +334,9 @@ figcaption{font-size:13px;font-variation-settings:var(--angosta);color:var(--sua
 .barra-wa{background:var(--azul)!important;color:#fff!important}
 .barra-nota b{background:var(--amarillo);color:#000;min-width:30px;height:30px;display:grid;place-items:center;border-radius:2px;padding:0 6px}
 @media (max-width:980px){.barra{display:flex}}
+
+/* Aviso del taller (desde la app) y acceso a Mi Taller */
+.aviso-sitio{background:var(--amarillo);color:#000;font-size:15px}
+.aviso-in{max-width:1240px;margin:0 auto;padding:10px clamp(18px,4vw,40px);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.aviso-in a{font-weight:700}
+.pie-mt{color:#fff;font-weight:700}

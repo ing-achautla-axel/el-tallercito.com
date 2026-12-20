@@ -212,5 +212,18 @@ async function contacto() {
   } catch (e) { mapa(); }
 }
 
-pintaWa(); pintaFiltros(); todo(); carga(); contacto();
+/* Avisos del taller (se publican desde la app, apartado Mi Taller) */
+async function avisos() {
+  try {
+    const r = await fetch(base + '/rest/v1/rpc/avisos_publicos', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ p_lugar: 'sitio' }) });
+    if (!r.ok) return;
+    const l = await r.json(), box = $('#aviso-sitio');
+    if (!Array.isArray(l) || !l.length || !box) return;
+    const a = l[0], ok = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]{3,400}$/.test(u);
+    box.innerHTML = '<div class="aviso-in"><b>' + esc(a.titulo) + '</b>' + (a.cuerpo ? '<span>' + esc(a.cuerpo) + '</span>' : '') + (ok(a.enlace) ? '<a href="' + esc(a.enlace) + '" target="_blank" rel="noopener">Ver más</a>' : '') + '</div>';
+    box.hidden = false;
+  } catch (e) { }
+}
+
+pintaWa(); pintaFiltros(); todo(); carga(); contacto(); avisos();
 }
