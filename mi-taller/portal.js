@@ -1,4 +1,4 @@
-/* Mi Taller · portal del cliente de El Tallercito.
+/* Mi Taller, portal del cliente de El Tallercito.
    Seguridad: el navegador solo guarda el token de sesión (no el PIN). Cada función de la base revisa ese token
    y devuelve únicamente los datos de ese cliente; nunca costos ni notas internas.
    Las cotizaciones no se guardan: se arman aquí y se envían por WhatsApp. */
@@ -193,8 +193,8 @@
     if (!l.length) return h + vacio(S.filtro === 'fav' ? 'Aún no guardas nada' : 'Sin resultados', S.filtro === 'fav' ? 'Toca «Guardar» en un artículo para tenerlo a la mano.' : S.filtro === 'mias' ? 'Aún no hay piezas marcadas para tus máquinas. Pregúntanos por WhatsApp.' : 'Prueba con otra palabra.');
     return h + '<ul class="mt-arts">' + l.map(x => {
       const en = S.cot[x.codigo];
-      return '<li class="mt-art"><div><span class="cod">' + esc(TIPO[x.tipo] || '') + ' · ' + esc(x.codigo) + '</span><h3>' + esc(x.descripcion) + '</h3>' +
-        ((x.compatibles || []).length ? '<span class="compat">' + (esMio(x.compatibles) ? 'Compatible con tu máquina · ' : 'Para ') + esc(x.compatibles.join(', ')) + '</span>' : '') + '</div>' +
+      return '<li class="mt-art"><div><span class="cod">' + esc(TIPO[x.tipo] || '') + ' ' + esc(x.codigo) + '</span><h3>' + esc(x.descripcion) + '</h3>' +
+        ((x.compatibles || []).length ? '<span class="compat">' + (esMio(x.compatibles) ? 'Compatible con tu máquina. Para ' : 'Para ') + esc(x.compatibles.join(', ')) + '</span>' : '') + '</div>' +
         '<div class="der"><span class="precio mt-num">' + (+x.precio > 0 ? money(x.precio) : 'Cotizar') + '</span><div class="acc">' +
         '<button type="button" data-fav="' + esc(x.codigo) + '" class="' + (x.fav ? 'on' : '') + '" aria-pressed="' + !!x.fav + '">' + (x.fav ? 'Guardado' : 'Guardar') + '</button>' +
         '<button type="button" data-add="' + esc(x.codigo) + '" class="' + (en ? 'on' : '') + '">' + (en ? 'En cotización (' + en + ')' : 'Agregar') + '</button></div></div></li>';
@@ -270,7 +270,10 @@
       '<h2 class="mt-sec">Esta app</h2><div class="mt-filas"><button class="btn mt-sec-btn" type="button" id="b-modo">' + (oscuro ? 'Modo claro' : 'Modo oscuro') + '</button>' +
       (instalar ? '<button class="btn mt-sec-btn" type="button" id="b-instalar">Instalar en este teléfono</button>' : '') +
       '<button class="btn mt-sec-btn" type="button" id="b-salir">Cerrar sesión</button></div>' +
-      '<p class="mt-nota" style="margin-top:14px">Tu PIN es personal. Si crees que alguien más lo conoce, pide uno nuevo al taller.</p>';
+      '<p class="mt-nota" style="margin-top:14px">Tu PIN es personal. Si crees que alguien más lo conoce, pide uno nuevo al taller.</p>' +
+      '<h2 class="mt-sec">Privacidad</h2><p class="mt-nota">Puedes pedir ver, corregir o borrar tus datos, o dejar de recibir avisos, por WhatsApp. ' +
+      '<a href="' + esc(wa('Hola, soy ' + c.nombre + '. Quiero hacer una solicitud sobre mis datos personales.')) + '" target="_blank" rel="noopener">Hacer una solicitud</a></p>' +
+      '<div class="mt-filas"><a class="mt-link" href="../aviso-de-privacidad.html">Aviso de privacidad</a><a class="mt-link" href="../terminos.html">Términos y condiciones</a></div>';
   }
 
   /* ── Navegación ── */

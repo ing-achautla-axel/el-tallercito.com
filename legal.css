@@ -1,0 +1,23 @@
+/* Páginas legales: mismo lenguaje del sitio, pensadas para leerse con calma. */
+.legal{padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(48px,7vw,96px);max-width:900px}
+.legal-cab{border-top:3px solid var(--regla);padding-top:18px;margin-bottom:28px}
+.legal-cab h1{font-size:clamp(38px,6vw,68px);font-weight:900;letter-spacing:-.03em;margin-bottom:12px}
+.legal-cab p{color:var(--suave);margin:0}
+.legal-indice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;background:var(--panel);padding:16px 20px;margin-bottom:36px;font-size:15px}
+.legal-indice a{padding:6px 0;text-decoration:none}
+.legal-indice a:hover{text-decoration:underline}
+@media (max-width:620px){.legal-indice{grid-template-columns:minmax(0,1fr)}}
+.legal section{margin-bottom:34px;scroll-margin-top:72px}
+.legal h2{font-size:clamp(22px,3vw,28px);font-weight:850;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--regla)}
+.legal h3{font-size:18px;margin:18px 0 8px}
+.legal p,.legal li{max-width:70ch}
+.legal ul,.legal ol{padding-left:22px;margin:0 0 1em}
+.legal li{margin-bottom:6px}
+.legal-tabla{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 12px}
+.legal-tabla th,.legal-tabla td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--fina)}
+.legal-tabla th{font-variation-settings:var(--angosta);border-bottom:1px solid var(--regla)}
+.legal-tabla td:first-child{font-weight:700;width:32%}
+@media (max-width:560px){.legal-tabla thead{display:none}.legal-tabla td{display:block;width:auto!important;padding:4px 0}.legal-tabla tr{display:block;padding:10px 0;border-bottom:1px solid var(--fina)}.legal-tabla td{border:0}}
+.cab-nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px}
+.legal-pie{display:flex;flex-wrap:wrap;gap:6px 22px}
+.legal-pie a{color:#fff}

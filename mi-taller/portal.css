@@ -5,6 +5,7 @@ body{font-size:16px}
 .mt-error{min-height:1.4em;margin:0;color:#c0281a;font-weight:600;font-size:15px}
 :root[data-theme=dark] .mt-error{color:#ff8a7a}
 .mt-nota{font-size:14px;color:var(--suave);margin:0}
+.mt-legal{font-size:13px;line-height:1.45}
 .mt-num{font-variant-numeric:tabular-nums;font-variation-settings:var(--angosta);font-weight:700}
 
 /* ── Entrada ── */
